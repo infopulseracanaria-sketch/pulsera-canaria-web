@@ -88,7 +88,7 @@ header .btn{min-height:42px;padding:0 18px;font-size:15px}
   <nav id="menu" aria-label="Menú principal">
     <div class="w">
       <div class="sec"><h3>La web</h3><ul>
-        <li><a href="#pulseras">Pulseras</a></li><li><a href="#trabajos">Trabajos</a></li><li><a href="#fotos">Fotos</a></li><li><a href="#opiniones">Opiniones</a></li><li><a href="#tarifas">Tarifas</a></li><li><a href="#camisetas">Camisetas</a></li><li><a href="#como-pedir">Cómo pedir</a></li><li><a href="#presupuesto">Presupuesto</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="#contacto">Contacto</a></li>
+        <li><a href="#trabajos">Trabajos</a></li><li><a href="#pulseras">Pulseras</a></li><li><a href="#fotos">Fotos</a></li><li><a href="#opiniones">Opiniones</a></li><li><a href="#tarifas">Tarifas</a></li><li><a href="#camisetas">Camisetas</a></li><li><a href="#como-pedir">Cómo pedir</a></li><li><a href="#presupuesto">Presupuesto</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="#contacto">Contacto</a></li>
       </ul></div>
       <div><h3>Pulseras para</h3><ul>
         <li><a href="/pulseras-murgas-carnaval/">Murgas y Carnaval</a></li><li><a href="/pulseras-comisiones-de-fiestas/">Comisiones de fiestas</a></li><li><a href="/pulseras-cofradias-hermandades/">Cofradías y hermandades</a></li><li><a href="/pulseras-eventos-empresas/">Eventos, carreras y empresas</a></li>
@@ -109,7 +109,9 @@ header .btn{min-height:42px;padding:0 18px;font-size:15px}
 #loader b{display:grid;font-size:64px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 @keyframes lo{to{transform:translateY(-100%);visibility:hidden}}
 #inicio{background:var(--navy);color:var(--cream);padding:40px 0 0;overflow:hidden}
-.top{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start;max-width:820px}
+.h1s{display:block;margin:22px 0 0;font-size:clamp(20px,2.6vw,28px);font-weight:800;letter-spacing:-.015em;line-height:1.2;white-space:normal;color:var(--cream);opacity:0;animation:fi .6s ease calc(var(--d) + .5s) forwards}
+@keyframes fi{to{opacity:1}}
+.top{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start;max-width:820px}
 .intro{font-size:clamp(17px,2vw,20px);font-weight:600;max-width:46ch;color:#d5dbe7;margin:0}
 .intro strong{color:var(--cream)}
 .price{margin:16px 0 0;font-size:clamp(17px,2vw,20px);font-weight:600;color:var(--cream)}
@@ -120,7 +122,7 @@ header .btn{min-height:42px;padding:0 18px;font-size:15px}
 .badge .rot svg{display:block;width:100%;height:100%}
 .badge img{position:absolute;inset:24px;width:102px;height:102px}
 @keyframes spin{to{transform:rotate(360deg)}}
-.giant{margin:28px 0 0;font-weight:900;line-height:.82;letter-spacing:-.045em;font-variation-settings:"opsz" 32;white-space:nowrap}
+.giant{margin:8px 0 0;font-weight:900;line-height:.82;letter-spacing:-.045em;font-variation-settings:"opsz" 32;white-space:nowrap}
 .giant .ln{display:block;width:max-content;overflow:hidden;padding-bottom:.04em}
 .giant .ln span{display:inline-block;transform:translateY(105%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--d) + var(--i)*45ms)}
 .giant .ln+.ln{color:var(--gold)}
@@ -147,6 +149,7 @@ header .btn{min-height:42px;padding:0 18px;font-size:15px}
 <script>{const n=document.getElementById('ld-n');if(!document.documentElement.classList.contains('seen')){const t0=performance.now(),D=1500;const f=t=>{const k=Math.min((t-t0)/D,1);n.textContent=Math.round(100*k)+'%';if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}}</script>
 <section id="inicio">
   <div class="w" style="position:relative">
+    <h1 class="giant" aria-label="Pulsera Canaria: pulseras bordadas personalizadas en Canarias"><span class="ln l1" aria-hidden="true"><svg class="arch" id="arch" aria-hidden="true"></svg><span style="--i:0">P</span><span style="--i:1">U</span><span style="--i:2">L</span><span style="--i:3">S</span><span style="--i:4">E</span><span style="--i:5">R</span><span style="--i:6">A</span></span><span class="ln" aria-hidden="true"><span style="--i:7">C</span><span style="--i:8">A</span><span style="--i:9">N</span><span style="--i:10">A</span><span style="--i:11">R</span><span style="--i:12">I</span><span style="--i:13">A</span></span><span class="h1s">Pulseras bordadas personalizadas en Canarias</span></h1>
     <div class="top">
       <div>
         <p class="intro"><strong>Merchandising con sello canario</strong> para murgas, comisiones de fiestas, cofradías, clubes y eventos. Pulseras bordadas y camisetas personalizadas: nos encargamos del diseño y gestionamos la producción y el envío.</p>
@@ -160,11 +163,64 @@ header .btn{min-height:42px;padding:0 18px;font-size:15px}
         </div>
       </div>
     </div>
-    <h1 class="giant" aria-label="Pulsera Canaria"><span class="ln l1" aria-hidden="true"><svg class="arch" id="arch" aria-hidden="true"></svg><span style="--i:0">P</span><span style="--i:1">U</span><span style="--i:2">L</span><span style="--i:3">S</span><span style="--i:4">E</span><span style="--i:5">R</span><span style="--i:6">A</span></span><span class="ln" aria-hidden="true"><span style="--i:7">C</span><span style="--i:8">A</span><span style="--i:9">N</span><span style="--i:10">A</span><span style="--i:11">R</span><span style="--i:12">I</span><span style="--i:13">A</span></span></h1>
     <ul class="ticks"><li>Diseño incluido</li><li>Bordadas, no impresas</li><li>Envío incluido</li><li>Trato por WhatsApp</li></ul>
   </div>
   <div class="mq" aria-label="Algunas pulseras diseñadas por Pulsera Canaria"><div><img src="img/lega-osas-pulsera-4.jpg" alt=""><img src="img/boceto-la-luz.jpg" alt=""><img src="img/gambusitos-1.jpg" alt=""><img src="img/parranda-machangos-5.jpg" alt=""><img src="img/valledry-fest-6.jpg" alt=""><img src="img/maretas.jpg" alt=""><img src="img/ironicos-pulsera-2.jpg" alt=""><img src="img/boceto-cruz-realejos-1.jpg" alt=""><img src="img/bambas-1.jpg" alt=""><img src="img/lega-osas-pulsera-4.jpg" alt=""><img src="img/boceto-la-luz.jpg" alt=""><img src="img/gambusitos-1.jpg" alt=""><img src="img/parranda-machangos-5.jpg" alt=""><img src="img/valledry-fest-6.jpg" alt=""><img src="img/maretas.jpg" alt=""><img src="img/ironicos-pulsera-2.jpg" alt=""><img src="img/boceto-cruz-realejos-1.jpg" alt=""><img src="img/bambas-1.jpg" alt=""></div><div><img src="img/romeria-1.jpg" alt=""><img src="img/boceto-costaleros-vegueta-1.jpg" alt=""><img src="img/bambones-2-1.jpg" alt=""><img src="img/visita-papa-canarias.jpg" alt=""><img src="img/provital-ok.jpg" alt=""><img src="img/redencion-realejo-bajo-1-4.jpg" alt=""><img src="img/boceto-asenecan.jpg" alt=""><img src="img/majadilla-1.jpg" alt=""><img src="img/mujer-canaria-3.jpg" alt=""><img src="img/romeria-1.jpg" alt=""><img src="img/boceto-costaleros-vegueta-1.jpg" alt=""><img src="img/bambones-2-1.jpg" alt=""><img src="img/visita-papa-canarias.jpg" alt=""><img src="img/provital-ok.jpg" alt=""><img src="img/redencion-realejo-bajo-1-4.jpg" alt=""><img src="img/boceto-asenecan.jpg" alt=""><img src="img/majadilla-1.jpg" alt=""><img src="img/mujer-canaria-3.jpg" alt=""></div></div>
   <div class="strip"><div class="w"><span>Envíos a toda Canarias</span></div></div>
+</section>
+
+
+
+
+
+<style>
+.cl{display:grid;gap:12px;margin:16px -20px 0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.cl ul{display:flex;gap:12px;width:max-content;margin:0;padding:0;list-style:none;animation:mq 80s linear infinite!important}
+.cl ul+ul{animation-direction:reverse!important;animation-duration:92s!important}
+@media(hover:hover){.cl:hover ul{animation-play-state:paused}}
+.cl li{flex:none;display:flex;align-items:center;justify-content:center;height:64px;min-width:150px;padding:0 22px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-weight:700;font-size:16px;white-space:nowrap}
+.cl li:nth-child(4n+1){background:var(--fy);border-color:transparent}.cl li:nth-child(4n+3){background:var(--fb);border-color:transparent}
+.cl li img{max-height:44px;max-width:140px;width:auto;display:block}
+.isl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.isl div{background:var(--navy);color:var(--cream);border-radius:14px;padding:16px 18px;font-weight:700}
+.isl div small{display:block;color:var(--gold);font-weight:600;font-size:13px}
+@media(max-width:700px){.isl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tipos{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}.tipos a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:600;font-size:15px;text-decoration:none}.tipos a:hover{border-color:var(--gold)}
+.cards{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:28px}
+.card{border-radius:26px;padding:clamp(20px,3vw,34px);box-shadow:0 -10px 30px #0E1A3322}
+.card:nth-child(1){background:var(--navy);color:var(--cream)}
+.card:nth-child(2){background:var(--gold);color:var(--navy)}
+.card:nth-child(3){background:#2a4f8f;color:var(--cream)}
+.card:nth-child(4){background:#8E1F2F;color:var(--cream)}
+.cl-a{display:block;color:inherit;text-decoration:none}
+.card{transition:transform .25s,box-shadow .25s}
+@media(hover:hover){.card:hover{transform:translateY(-4px);box-shadow:0 -10px 30px #0E1A3322,0 18px 40px #0E1A3340}.card:hover .go b{transform:translateX(4px)}}
+.go{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:11px 20px;border-radius:999px;background:var(--cream);color:var(--navy);font-weight:800;font-size:16px}
+.card:nth-child(2) .go{background:var(--navy);color:var(--cream)}
+.go b{transition:transform .2s}
+.cl-a:focus-visible{outline:3px solid var(--cream);outline-offset:6px;border-radius:20px}
+.card .no{font-size:clamp(40px,6vw,64px);font-weight:900;line-height:.9;letter-spacing:-.04em;font-variation-settings:"opsz" 32}
+.card h3{font-size:clamp(24px,3.4vw,36px);font-weight:800;margin:6px 0 4px;letter-spacing:-.02em}
+.card>p{margin:0 0 20px;opacity:.85;max-width:60ch}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px;padding:0;margin:0;list-style:none}
+.gal li{display:grid;gap:6px}
+.gal .b{height:clamp(50px,5.4vw,70px);border-radius:6px;overflow:hidden;box-shadow:0 6px 16px #0005}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.card:hover .gal img{transform:scale(1.04)}
+.gal h4{font-size:15px;margin:0;font-weight:700}.gal h4 span{font-weight:500;opacity:.75}
+@media(min-width:761px){.card{position:sticky;top:var(--t,calc(84px + var(--k)*26px))}}
+@media(min-width:1100px){.gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.gal{grid-template-columns:minmax(0,1fr)}.card .gal li:nth-child(n+4){display:none}}
+.also{margin-top:44px;font-size:20px}
+</style>
+<section id="trabajos">
+  <div class="w">
+    <h2>Trabajos realizados</h2>
+    <p class="lead">Algunos de los diseños que hemos hecho para murgas, fiestas, cofradías, eventos y empresas de Canarias. Cada uno, a la medida del grupo.</p>
+    <ul class="cards" id="cards"></ul>
+    <h3 class="also">También han confiado en nosotros</h3>
+    <div class="cl" id="clients" aria-label="Clientes que han confiado en nosotros"></div>
+  </div>
 </section>
 
 <style>
@@ -228,7 +284,7 @@ header .btn{min-height:42px;padding:0 18px;font-size:15px}
       <p class="ask">¿Necesitas menos de 500 pulseras? <a data-wa href="https://wa.me/34686096248">Consúltanos</a>.</p>
     </div>
     <div class="idea" id="calc">
-      <h3>Unas pulseras que se pagan solas</h3>
+      <h3>Calcula tu ganancia</h3>
       <p>Muchas comisiones y murgas venden sus pulseras para recaudar fondos. Elige cantidad y precio de venta y mira lo que sacarías:</p>
       <fieldset><legend>¿Cuántas pulseras?</legend>
         <div class="chips2" id="c-q"></div>
@@ -255,73 +311,35 @@ header .btn{min-height:42px;padding:0 18px;font-size:15px}
   </div>
 </section>
 
-
-
-<style>
-.cl{display:grid;gap:12px;margin:16px -20px 0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.cl ul{display:flex;gap:12px;width:max-content;margin:0;padding:0;list-style:none;animation:mq 80s linear infinite!important}
-.cl ul+ul{animation-direction:reverse!important;animation-duration:92s!important}
-@media(hover:hover){.cl:hover ul{animation-play-state:paused}}
-.cl li{flex:none;display:flex;align-items:center;justify-content:center;height:64px;min-width:150px;padding:0 22px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-weight:700;font-size:16px;white-space:nowrap}
-.cl li:nth-child(4n+1){background:var(--fy);border-color:transparent}.cl li:nth-child(4n+3){background:var(--fb);border-color:transparent}
-.cl li img{max-height:44px;max-width:140px;width:auto;display:block}
-.isl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
-.isl div{background:var(--navy);color:var(--cream);border-radius:14px;padding:16px 18px;font-weight:700}
-.isl div small{display:block;color:var(--gold);font-weight:600;font-size:13px}
-@media(max-width:700px){.isl{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.tipos{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}.tipos a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:600;font-size:15px;text-decoration:none}.tipos a:hover{border-color:var(--gold)}
-.cards{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:28px}
-.card{border-radius:26px;padding:clamp(20px,3vw,34px);box-shadow:0 -10px 30px #0E1A3322}
-.card:nth-child(1){background:var(--navy);color:var(--cream)}
-.card:nth-child(2){background:var(--gold);color:var(--navy)}
-.card:nth-child(3){background:#2a4f8f;color:var(--cream)}
-.card .no{font-size:clamp(40px,6vw,64px);font-weight:900;line-height:.9;letter-spacing:-.04em;font-variation-settings:"opsz" 32}
-.card h3{font-size:clamp(24px,3.4vw,36px);font-weight:800;margin:6px 0 4px;letter-spacing:-.02em}
-.card>p{margin:0 0 20px;opacity:.85;max-width:60ch}
-.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px;padding:0;margin:0;list-style:none}
-.gal li{display:grid;gap:6px}
-.gal .b{height:clamp(50px,5.4vw,70px);border-radius:6px;overflow:hidden;box-shadow:0 6px 16px #0005}
-.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
-.gal li:hover img{transform:scale(1.06)}
-.gal h4{font-size:15px;margin:0;font-weight:700}.gal h4 span{font-weight:500;opacity:.75}
-@media(min-width:761px){.card{position:sticky;top:var(--t,calc(84px + var(--k)*26px))}}
-@media(min-width:1100px){.gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:760px){.gal{grid-template-columns:minmax(0,1fr)}}
-.also{margin-top:44px;font-size:20px}
-</style>
-<section id="trabajos">
-  <div class="w">
-    <h2>Trabajos realizados</h2>
-    <p class="lead">Algunos de los diseños que hemos hecho para murgas, fiestas, cofradías, eventos y empresas de Canarias. Cada uno, a la medida del grupo.</p>
-    <nav class="tipos" aria-label="Pulseras por tipo de cliente"><a href="/pulseras-murgas-carnaval/">Pulseras para murgas y carnaval</a><a href="/pulseras-comisiones-de-fiestas/">Pulseras para comisiones de fiestas</a><a href="/pulseras-cofradias-hermandades/">Pulseras para cofradías y hermandades</a><a href="/pulseras-eventos-empresas/">Pulseras para eventos, carreras y empresas</a></nav>
-    <ul class="cards" id="cards"></ul>
-    <h3 class="also">También han confiado en nosotros</h3>
-    <div class="cl" id="clients" aria-label="Clientes que han confiado en nosotros"></div>
-  </div>
-</section>
-
 <style>
 #fotos{background:var(--navy);color:var(--cream)}
 #fotos .lead{color:#d5dbe7}
 #fotos h2 span{color:var(--gold)}
-.ph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:min(calc((100vw - 76px)/4*1.25),364px);gap:12px;margin:28px 0 0;padding:0;list-style:none}
-.ph li{position:relative;border-radius:16px;overflow:hidden;cursor:zoom-in;background:#16264a}
-.ph li:nth-child(1),.ph li:nth-child(8){grid-column:span 2;grid-row:span 2}
-.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.ph li:hover img{transform:scale(1.06)}
-.ph li span{position:absolute;inset:auto 0 0 0;padding:28px 12px 10px;background:linear-gradient(transparent,#0E1A33e6);font-weight:700;font-size:14px;line-height:1.25}
+.ph-top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.ph{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;padding:28px 20px 8px;margin:0 -20px;list-style:none;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
+.ph::-webkit-scrollbar{display:none}
+.ph.drag{cursor:grabbing;scroll-snap-type:none}.ph.drag img{pointer-events:none}
+.ph li{position:relative;flex:0 0 clamp(250px,27vw,340px);aspect-ratio:4/5;scroll-snap-align:start;border-radius:18px;overflow:hidden;background:#16264a;user-select:none}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1);-webkit-user-drag:none}
+@media(hover:hover){.ph li:hover img{transform:scale(1.05)}}
+.ph li span{position:absolute;inset:auto 0 0 0;padding:30px 14px 12px;background:linear-gradient(transparent,#0E1A33e6);font-weight:700;font-size:15px;line-height:1.25}
 .ph li span small{display:block;font-weight:500;opacity:.8;font-size:12.5px}
-.ph li[hidden]{display:none}
-.more{display:flex;justify-content:center;margin-top:24px}
-.more .btn{background:var(--gold);color:var(--navy)}
-@media(max-width:760px){.ph{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:calc((100vw - 48px)/2*1.25);gap:8px}.ph li:nth-child(8){grid-column:auto;grid-row:auto}}
+.swipe{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;color:#d5dbe7;font-weight:600}
+.swipe i{font-style:normal;display:inline-block;animation:nud 1.6s ease-in-out infinite}
+@keyframes nud{50%{transform:translateX(6px)}}
+@media(max-width:760px){.ph li{flex-basis:76%}.ph-top .op-nav{display:none}}
 </style>
 <section id="fotos">
   <div class="w">
-    <h2>Así quedan, <span>bordadas de verdad</span></h2>
-    <p class="lead">Fotos reales de pedidos ya entregados. Hilo a hilo, con relieve y brillo, sin impresión. Pincha en cualquiera para verla en grande.</p>
+    <div class="ph-top">
+      <div>
+        <h2>Así quedan, <span>bordadas de verdad</span></h2>
+        <p class="lead">Fotos reales de pedidos ya entregados. Hilo a hilo, con relieve y brillo, sin impresión. Pincha en cualquiera para verla en grande.</p>
+      </div>
+      <div class="op-nav"><button type="button" id="ph-p" aria-label="Fotos anteriores">‹</button><button type="button" id="ph-n" aria-label="Más fotos">›</button></div>
+    </div>
     <ul class="ph" id="ph"></ul>
-    <div class="more"><button type="button" class="btn" id="ph-more">Ver todas las fotos</button></div>
+    <p class="swipe">Desliza para ver más fotos <i aria-hidden="true">→</i></p>
   </div>
 </section>
 
@@ -690,7 +708,7 @@ footer{background:var(--navy);color:var(--cream);padding:64px 0 0;border-top:1px
       <div>
         <h3>La web</h3>
         <ul class="fl fn">
-          <li><a href="#pulseras">Pulseras</a></li><li><a href="#trabajos">Trabajos</a></li><li><a href="#fotos">Fotos</a></li><li><a href="#opiniones">Opiniones</a></li><li><a href="#tarifas">Tarifas</a></li><li><a href="#camisetas">Camisetas</a></li><li><a href="#presupuesto">Presupuesto</a></li><li><a href="#preguntas">Preguntas</a></li>
+          <li><a href="#trabajos">Trabajos</a></li><li><a href="#pulseras">Pulseras</a></li><li><a href="#fotos">Fotos</a></li><li><a href="#opiniones">Opiniones</a></li><li><a href="#tarifas">Tarifas</a></li><li><a href="#camisetas">Camisetas</a></li><li><a href="#presupuesto">Presupuesto</a></li><li><a href="#preguntas">Preguntas</a></li>
         </ul>
         <h3 style="margin-top:22px">Pulseras para</h3>
         <ul class="fl"><li><a href="/pulseras-murgas-carnaval/">Murgas y Carnaval</a></li><li><a href="/pulseras-comisiones-de-fiestas/">Comisiones de fiestas</a></li><li><a href="/pulseras-cofradias-hermandades/">Cofradías y hermandades</a></li><li><a href="/pulseras-eventos-empresas/">Eventos, carreras y empresas</a></li></ul>
@@ -768,20 +786,20 @@ const G=[
 ['Murgas y Carnaval','gambusitos-1','Murga Los Gambusitos','Murga infantil'],
 ['Murgas y Carnaval','bambones-2-1','Murga Los Bambones','Carnaval'],
 ['Murgas y Carnaval','bambas-1','Murga Los Bambas','Carnaval'],
-['Fiestas y cofradías','coronacion-carmen-isleta','Coronación Canónica Ntra. Sra. del Carmen','La Isleta · 3 de mayo de 2025'],
-['Fiestas y cofradías','salesianos-coronacion','Coronación de María Auxiliadora','Salesianos · Las Palmas de Gran Canaria · 2026'],
-['Fiestas y cofradías','carmen-realejos','El Carmen · Los Realejos','Fiestas del Carmen'],
-['Fiestas y cofradías','rosario-realejos','Rosario · Los Realejos','Fiestas del Rosario'],
-['Fiestas y cofradías','san-telmo','Hermandad de San Telmo','Puerto de la Cruz'],
-['Fiestas y cofradías','san-jose','San José','Tenerife · 2026'],
-['Fiestas y cofradías','barranquillo','Barranquillo Andrés y Soria','Fiestas del barrio'],
-['Fiestas y cofradías','boceto-la-luz','Ntra. Sra. de La Luz','Patrona del Puerto'],
-['Fiestas y cofradías','boceto-costaleros-vegueta-1','Costaleros de Vegueta','Cofradía'],
-['Fiestas y cofradías','redencion-realejo-bajo-1-4','Redención · Realejo Bajo','Los Realejos'],
-['Fiestas y cofradías','boceto-cruz-realejos-1','Cruz de Calle El Sol','Los Realejos'],
-['Fiestas y cofradías','maretas','I Paseo Barquero · Las Maretas','Ntra. Sra. del Carmen 2026'],
-['Fiestas y cofradías','majadilla-1','Fiestas de La Majadilla','San Ignacio'],
-['Fiestas y cofradías','visita-papa-canarias','Visita del Papa León XIV a Canarias','Junio 2026'],
+['Comisiones de fiestas','carmen-realejos','El Carmen · Los Realejos','Fiestas del Carmen'],
+['Comisiones de fiestas','san-jose','San José','Tenerife · 2026'],
+['Comisiones de fiestas','barranquillo','Barranquillo Andrés y Soria','Fiestas del barrio'],
+['Comisiones de fiestas','boceto-cruz-realejos-1','Cruz de Calle El Sol','Los Realejos'],
+['Comisiones de fiestas','maretas','I Paseo Barquero · Las Maretas','Ntra. Sra. del Carmen 2026'],
+['Comisiones de fiestas','majadilla-1','Fiestas de La Majadilla','San Ignacio'],
+['Cofradías y hermandades','coronacion-carmen-isleta','Coronación Canónica Ntra. Sra. del Carmen','La Isleta · 3 de mayo de 2025'],
+['Cofradías y hermandades','salesianos-coronacion','Coronación de María Auxiliadora','Salesianos · Las Palmas de Gran Canaria · 2026'],
+['Cofradías y hermandades','rosario-realejos','Rosario · Los Realejos','Fiestas del Rosario'],
+['Cofradías y hermandades','san-telmo','Hermandad de San Telmo','Puerto de la Cruz'],
+['Cofradías y hermandades','boceto-la-luz','Ntra. Sra. de La Luz','Patrona del Puerto'],
+['Cofradías y hermandades','boceto-costaleros-vegueta-1','Costaleros de Vegueta','Cofradía'],
+['Cofradías y hermandades','redencion-realejo-bajo-1-4','Redención · Realejo Bajo','Los Realejos'],
+['Cofradías y hermandades','visita-papa-canarias','Visita del Papa León XIV a Canarias','Junio 2026'],
 ['Eventos, grupos y marcas','valledry-fest-6','Valledry Fest','Festival · Valleseco'],
 ['Eventos, grupos y marcas','romeria-1','La Romería a lo Bestia','Evento'],
 ['Eventos, grupos y marcas','provital-ok','Provital Backyard Gran Canaria','Carrera'],
@@ -815,8 +833,9 @@ const F=[
 const $=id=>document.getElementById(id);
 $('tp').innerHTML=P.map(([u,p])=>`<tr><td>${u.toLocaleString('es-ES')}</td><td class="n"><strong>${eur(p)}</strong></td><td class="n">${eur(p/u)}</td></tr>`).join('');
 $('tc').innerHTML=T.map(([u,r,o])=>`<tr><td>${u}</td><td class="n"><strong>${eur(r)}</strong></td><td class="n"><strong>${eur(o)}</strong></td></tr>`).join('');
-const D={'Murgas y Carnaval':'Pulseras con la imagen de la murga para vender en el Carnaval y recaudar fondos.','Fiestas y cofradías':'Escudos, patronas y cenefas bordadas para comisiones, hermandades y parroquias.','Eventos, grupos y marcas':'Festivales, carreras, parrandas, asociaciones y marcas que quieren ofrecer merchandising propio y recaudar fondos.'};
-$('cards').innerHTML=[...new Set(G.map(g=>g[0]))].map((c,k)=>`<li class="card" style="--k:${k}"><div class="no">0${k+1}</div><h3>${c}</h3><p>${D[c]}</p><ul class="gal">${G.filter(g=>g[0]===c).map(([,f,n,d])=>`<li><div class="b" data-lb="${f}" tabindex="0" role="button" aria-label="Ver completa la pulsera de ${n}"><img src="img/${f}.jpg" alt="Pulsera bordada personalizada para ${n}" loading="lazy"></div><h4>${n} <span>· ${d}</span></h4></li>`).join('')}</ul></li>`).join('');
+const order4=['Murgas y Carnaval','Comisiones de fiestas','Cofradías y hermandades','Eventos, grupos y marcas'];
+const D={'Murgas y Carnaval':['Pulseras con la imagen de la murga para vender en el Carnaval y recaudar fondos.','/pulseras-murgas-carnaval/'],'Comisiones de fiestas':['Con el nombre del pueblo o del barrio, el patrón y el año. Para recaudar y lucir en las fiestas.','/pulseras-comisiones-de-fiestas/'],'Cofradías y hermandades':['Escudos, imágenes y cenefas bordadas para hermandades, cofradías y parroquias.','/pulseras-cofradias-hermandades/'],'Eventos, grupos y marcas':['Festivales, carreras, parrandas, asociaciones y marcas que quieren ofrecer merchandising propio.','/pulseras-eventos-empresas/']};
+$('cards').innerHTML=order4.map((c,k)=>`<li class="card" style="--k:${k}"><a class="cl-a" href="${D[c][1]}"><div class="no">0${k+1}</div><h3>${c}</h3><p>${D[c][0]}</p><ul class="gal">${G.filter(g=>g[0]===c).map(([,f,n,d])=>`<li><div class="b"><img src="img/${f}.jpg" alt="Pulsera bordada personalizada para ${n}" loading="lazy"></div><h4>${n} <span>· ${d}</span></h4></li>`).join('')}</ul><span class="go">Haz clic para ver más <b aria-hidden="true">→</b></span></a></li>`).join('');
 const cli=c=>`<li>${c[1]?`<img src="img/${c[1]}" alt="${c[0]}">`:c[0]}</li>`;
 const half=20,rowC=a=>`<ul>${[...a,...a].map(cli).join('')}</ul>`;
 $('clients').innerHTML=rowC(C.slice(0,half))+rowC(C.slice(half));
@@ -864,10 +883,12 @@ const quote=()=>{
 fm.addEventListener('input',quote);fm.addEventListener('change',quote);fm.addEventListener('submit',e=>e.preventDefault());
 send.addEventListener('click',e=>{if(send.getAttribute('aria-disabled')==='true'){e.preventDefault();const w=$('e-warn');w.hidden=false;w.textContent=send.dataset.why;if(!$('q-name').value.trim())$('q-name').focus()}});
 quote();
-const phN=()=>innerWidth<761?9:10;
 $('ph').innerHTML=PH.map(([f,n,d],i)=>`<li data-ph="${i}" tabindex="0" role="button" aria-label="Ver foto de ${n}"><img src="fotos/${f}-s.jpg" alt="Pulseras bordadas de ${n}" loading="lazy"><span>${n}<small>${d}</small></span></li>`).join('');
-const phCut=()=>{if($('ph-more').hidden)return;$('ph').querySelectorAll('li').forEach((l,i)=>l.hidden=i>=phN())};phCut();addEventListener('resize',phCut);
-$('ph-more').onclick=()=>{$('ph').querySelectorAll('li').forEach(l=>l.hidden=false);$('ph-more').hidden=true;$('ph-more').parentNode.hidden=true};
+{const r=$('ph'),st=()=>r.querySelector('li').offsetWidth+14;$('ph-n').onclick=()=>r.scrollBy({left:st()*2,behavior:'smooth'});$('ph-p').onclick=()=>r.scrollBy({left:-st()*2,behavior:'smooth'});
+let down=false,x0=0,s0=0,moved=false;r.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=false;x0=e.clientX;s0=r.scrollLeft});
+addEventListener('pointermove',e=>{if(!down)return;const d=e.clientX-x0;if(Math.abs(d)>5){moved=true;r.classList.add('drag')}if(moved)r.scrollLeft=s0-d});
+addEventListener('pointerup',()=>{if(!down)return;down=false;if(moved){r.classList.remove('drag');const w=st();r.scrollTo({left:Math.round(r.scrollLeft/w)*w,behavior:'smooth'})}});
+r.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true)}
 const qi='<span class="q" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="#E3A92B" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></svg></span>';
 $('car').innerHTML=OP.map((o,i)=>`<li${o.big?' class="big"':''}>${qi}<blockquote><p>«${o.q}»</p></blockquote>${o.img?`<div class="qimg${o.full?' tall':''}" data-op="${i}" tabindex="0" role="button" aria-label="Ver la pulsera de ${o.n}"><img src="${o.img}" alt="Pulsera de ${o.n}" loading="lazy"></div>`:''}<div class="tags">${o.t.map(t=>`<i>${t}</i>`).join('')}</div><div class="who"><span class="av" aria-hidden="true">${o.av}</span><div><b>${o.n}</b><span>${o.d}</span></div></div></li>`).join('');
 const car=$('car'),stp=d=>{const c=car.children[0];car.scrollBy({left:d*(c.offsetWidth+18),behavior:'smooth'})};
