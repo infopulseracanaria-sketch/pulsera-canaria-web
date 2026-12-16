@@ -120,8 +120,8 @@ header .btn{min-height:40px;padding:0 16px;font-size:15px}
 .mq{display:grid;gap:14px;padding:6px 0 30px;transform:rotate(-2deg);margin-inline:-20px}
 .mq div{display:flex;gap:14px;width:max-content;animation:mq 70s linear infinite!important}
 .mq div+div{animation-direction:reverse!important;animation-duration:80s!important}
-.mq:hover div{animation-play-state:paused}
-.mq img{height:clamp(40px,5vw,62px);width:auto;border-radius:5px;box-shadow:0 6px 16px #0007;display:block}
+@media(hover:hover){.mq:hover div{animation-play-state:paused}}
+.mq img{height:clamp(40px,5vw,62px);width:clamp(300px,40vw,560px);object-fit:cover;flex:none;border-radius:5px;box-shadow:0 6px 16px #0007;display:block}
 @keyframes mq{to{transform:translateX(-50%)}}
 .strip{background:var(--gold);color:var(--navy);font-weight:700}
 .strip .w{display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:center;padding-block:14px;font-size:15.5px}
@@ -147,7 +147,7 @@ header .btn{min-height:40px;padding:0 16px;font-size:15px}
     <h1 class="giant" aria-label="Pulsera Canaria"><span class="ln l1" aria-hidden="true"><svg class="arch" id="arch" aria-hidden="true"></svg><span style="--i:0">P</span><span style="--i:1">U</span><span style="--i:2">L</span><span style="--i:3">S</span><span style="--i:4">E</span><span style="--i:5">R</span><span style="--i:6">A</span></span><span class="ln" aria-hidden="true"><span style="--i:7">C</span><span style="--i:8">A</span><span style="--i:9">N</span><span style="--i:10">A</span><span style="--i:11">R</span><span style="--i:12">I</span><span style="--i:13">A</span></span></h1>
     <ul class="ticks"><li>Diseño incluido</li><li>Bordadas, no impresas</li><li>Envío incluido</li><li>Trato por WhatsApp</li></ul>
   </div>
-  <div class="mq" aria-label="Algunas pulseras diseñadas por Pulsera Canaria"><div><img src="img/lega-osas-pulsera-4.jpg" alt="" loading="lazy"><img src="img/boceto-la-luz.jpg" alt="" loading="lazy"><img src="img/gambusitos-1.jpg" alt="" loading="lazy"><img src="img/parranda-machangos-5.jpg" alt="" loading="lazy"><img src="img/valledry-fest-6.jpg" alt="" loading="lazy"><img src="img/maretas.jpg" alt="" loading="lazy"><img src="img/ironicos-pulsera-2.jpg" alt="" loading="lazy"><img src="img/boceto-cruz-realejos-1.jpg" alt="" loading="lazy"><img src="img/bambas-1.jpg" alt="" loading="lazy"><img src="img/lega-osas-pulsera-4.jpg" alt="" loading="lazy"><img src="img/boceto-la-luz.jpg" alt="" loading="lazy"><img src="img/gambusitos-1.jpg" alt="" loading="lazy"><img src="img/parranda-machangos-5.jpg" alt="" loading="lazy"><img src="img/valledry-fest-6.jpg" alt="" loading="lazy"><img src="img/maretas.jpg" alt="" loading="lazy"><img src="img/ironicos-pulsera-2.jpg" alt="" loading="lazy"><img src="img/boceto-cruz-realejos-1.jpg" alt="" loading="lazy"><img src="img/bambas-1.jpg" alt="" loading="lazy"></div><div><img src="img/romeria-1.jpg" alt="" loading="lazy"><img src="img/boceto-costaleros-vegueta-1.jpg" alt="" loading="lazy"><img src="img/bambones-2-1.jpg" alt="" loading="lazy"><img src="img/visita-papa-canarias.jpg" alt="" loading="lazy"><img src="img/provital-ok.jpg" alt="" loading="lazy"><img src="img/redencion-realejo-bajo-1-4.jpg" alt="" loading="lazy"><img src="img/boceto-asenecan.jpg" alt="" loading="lazy"><img src="img/majadilla-1.jpg" alt="" loading="lazy"><img src="img/mujer-canaria-3.jpg" alt="" loading="lazy"><img src="img/romeria-1.jpg" alt="" loading="lazy"><img src="img/boceto-costaleros-vegueta-1.jpg" alt="" loading="lazy"><img src="img/bambones-2-1.jpg" alt="" loading="lazy"><img src="img/visita-papa-canarias.jpg" alt="" loading="lazy"><img src="img/provital-ok.jpg" alt="" loading="lazy"><img src="img/redencion-realejo-bajo-1-4.jpg" alt="" loading="lazy"><img src="img/boceto-asenecan.jpg" alt="" loading="lazy"><img src="img/majadilla-1.jpg" alt="" loading="lazy"><img src="img/mujer-canaria-3.jpg" alt="" loading="lazy"></div></div>
+  <div class="mq" aria-label="Algunas pulseras diseñadas por Pulsera Canaria"><div><img src="img/lega-osas-pulsera-4.jpg" alt=""><img src="img/boceto-la-luz.jpg" alt=""><img src="img/gambusitos-1.jpg" alt=""><img src="img/parranda-machangos-5.jpg" alt=""><img src="img/valledry-fest-6.jpg" alt=""><img src="img/maretas.jpg" alt=""><img src="img/ironicos-pulsera-2.jpg" alt=""><img src="img/boceto-cruz-realejos-1.jpg" alt=""><img src="img/bambas-1.jpg" alt=""><img src="img/lega-osas-pulsera-4.jpg" alt=""><img src="img/boceto-la-luz.jpg" alt=""><img src="img/gambusitos-1.jpg" alt=""><img src="img/parranda-machangos-5.jpg" alt=""><img src="img/valledry-fest-6.jpg" alt=""><img src="img/maretas.jpg" alt=""><img src="img/ironicos-pulsera-2.jpg" alt=""><img src="img/boceto-cruz-realejos-1.jpg" alt=""><img src="img/bambas-1.jpg" alt=""></div><div><img src="img/romeria-1.jpg" alt=""><img src="img/boceto-costaleros-vegueta-1.jpg" alt=""><img src="img/bambones-2-1.jpg" alt=""><img src="img/visita-papa-canarias.jpg" alt=""><img src="img/provital-ok.jpg" alt=""><img src="img/redencion-realejo-bajo-1-4.jpg" alt=""><img src="img/boceto-asenecan.jpg" alt=""><img src="img/majadilla-1.jpg" alt=""><img src="img/mujer-canaria-3.jpg" alt=""><img src="img/romeria-1.jpg" alt=""><img src="img/boceto-costaleros-vegueta-1.jpg" alt=""><img src="img/bambones-2-1.jpg" alt=""><img src="img/visita-papa-canarias.jpg" alt=""><img src="img/provital-ok.jpg" alt=""><img src="img/redencion-realejo-bajo-1-4.jpg" alt=""><img src="img/boceto-asenecan.jpg" alt=""><img src="img/majadilla-1.jpg" alt=""><img src="img/mujer-canaria-3.jpg" alt=""></div></div>
   <div class="strip"><div class="w"><span>Gran Canaria</span><span>Tenerife</span><span>Fuerteventura</span><span>La Gomera</span><span>Envíos a toda España</span></div></div>
 </section>
 
@@ -245,7 +245,7 @@ header .btn{min-height:40px;padding:0 16px;font-size:15px}
 .cl{display:grid;gap:12px;margin:16px -20px 0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .cl ul{display:flex;gap:12px;width:max-content;margin:0;padding:0;list-style:none;animation:mq 80s linear infinite!important}
 .cl ul+ul{animation-direction:reverse!important;animation-duration:92s!important}
-.cl:hover ul{animation-play-state:paused}
+@media(hover:hover){.cl:hover ul{animation-play-state:paused}}
 .cl li{flex:none;display:flex;align-items:center;justify-content:center;height:64px;min-width:150px;padding:0 22px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-weight:700;font-size:16px;white-space:nowrap}
 .cl li:nth-child(4n+1){background:var(--fy);border-color:transparent}.cl li:nth-child(4n+3){background:var(--fb);border-color:transparent}
 .cl li img{max-height:44px;max-width:140px;width:auto;display:block}
@@ -534,6 +534,8 @@ td strong{font-size:18px}
 .qf .full{grid-column:1/-1}
 .qf label{display:grid;gap:6px;font-weight:600;font-size:15px}
 .qf label small{font-weight:500;color:var(--soft);font-size:13px}
+.qf input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;text-align:left}
+.qf input[type=date]::-webkit-date-and-time-value{text-align:left}
 .qf input,.qf select,.qf textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;min-height:48px;padding:10px 14px;width:100%}
 .qf textarea{min-height:96px;resize:vertical}
 .qf input:focus,.qf select:focus,.qf textarea:focus{outline:3px solid var(--gold);outline-offset:1px;border-color:transparent}
