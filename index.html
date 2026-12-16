@@ -48,23 +48,31 @@ html{scroll-behavior:smooth;scroll-padding-top:70px}
 
 <style>
 header{position:sticky;top:0;z-index:20;background:var(--navy);color:var(--cream)}
-header .w{display:flex;align-items:center;gap:20px;height:70px}
+header>.w{display:flex;align-items:center;justify-content:space-between;gap:16px;height:70px}
 .logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:clamp(21px,2.4vw,25px);text-decoration:none;white-space:nowrap;letter-spacing:-.02em;font-variation-settings:"opsz" 32}
 .logo img{flex:none;width:48px;height:48px;object-fit:contain;aspect-ratio:1}
 .logo b{color:var(--gold)}
-nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
-nav::-webkit-scrollbar{display:none}
-nav a{flex:none;text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px;font-weight:500;opacity:.9}
-nav a:hover{background:#ffffff14;opacity:1}
-@media(max-width:1280px){header nav a{padding:8px 8px;font-size:14px}}
-.logo{margin-right:32px}
-@media(max-width:1280px){.logo{margin-right:20px}}
-header .btn{min-height:40px;padding:0 16px;font-size:15px}
-@media(max-width:960px){nav{display:none}header .w{justify-content:space-between}}
-@media(max-width:440px){header .w>.btn{display:none}}
-.sub{display:none;background:var(--navy);border-top:1px solid #ffffff1f}
-.sub nav{display:flex;margin:0;padding:6px 12px}
-@media(max-width:960px){.sub{display:block}}
+.hr{display:flex;align-items:center;gap:10px}
+header .btn{min-height:42px;padding:0 18px;font-size:15px}
+.mb{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid #ffffff4d;background:transparent;color:var(--cream);font:600 15px/1 inherit;font-family:inherit;cursor:pointer}
+.mb:hover{background:#ffffff14}.mb:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.mb i{position:relative;width:18px;height:12px;display:block}
+.mb i::before,.mb i::after,.mb i b{content:"";position:absolute;left:0;right:0;height:2px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s,top .25s}
+.mb i::before{top:0}.mb i b{top:5px}.mb i::after{top:10px}
+.mb[aria-expanded=true] i::before{top:5px;transform:rotate(45deg)}.mb[aria-expanded=true] i::after{top:5px;transform:rotate(-45deg)}.mb[aria-expanded=true] i b{opacity:0}
+#menu{position:absolute;left:0;right:0;top:100%;background:var(--navy);border-top:1px solid #ffffff1f;box-shadow:0 24px 40px #0E1A3366;max-height:calc(100dvh - 70px);overflow-y:auto;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility 0s .2s}
+#menu{border-bottom:3px solid var(--gold)}
+.mo .bot-l{opacity:0;visibility:hidden}
+#menu.open{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+#menu .w{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;padding-top:26px;padding-bottom:30px}
+#menu h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:0 0 10px;font-weight:700}
+#menu ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+#menu .sec ul{grid-template-columns:1fr 1fr;column-gap:16px}
+#menu a{display:block;text-decoration:none;padding:9px 10px;margin-left:-10px;border-radius:8px;font-size:16px;font-weight:500;color:var(--cream)}
+#menu a:hover{background:#ffffff14}
+#menu .ct a.wa-m{display:inline-flex;margin:6px 0 0;background:#25D366;color:#0b2a17;font-weight:700;border-radius:999px;padding:11px 18px}
+@media(max-width:860px){#menu .w{grid-template-columns:1fr;gap:22px;padding-top:18px}}
+@media(max-width:440px){header .hr>.btn{display:none}.mb{padding:0 14px}}
 </style>
 <header>
   <div class="w">
@@ -72,17 +80,26 @@ header .btn{min-height:40px;padding:0 16px;font-size:15px}
       <img src="img/logo.png" width="48" height="48" alt="">
       <span>Pulsera <b>Canaria</b></span>
     </a>
-    <nav aria-label="Secciones">
-      <a href="#pulseras">Pulseras</a><a href="#trabajos">Trabajos</a><a href="#fotos">Fotos</a><a href="#opiniones">Opiniones</a><a href="#tarifas">Tarifas</a><a href="#camisetas">Camisetas</a><a href="#como-pedir">Cómo pedir</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a>
-    </nav>
-    <a class="btn gold" href="#presupuesto">Presupuesto</a>
+    <div class="hr">
+      <a class="btn gold" href="#presupuesto">Presupuesto</a>
+      <button type="button" class="mb" id="mb" aria-expanded="false" aria-controls="menu"><i><b></b></i>Menú</button>
+    </div>
   </div>
-  <div class="sub">
-    <nav aria-label="Secciones (móvil)">
-      <a href="#pulseras">Pulseras</a><a href="#trabajos">Trabajos</a><a href="#fotos">Fotos</a><a href="#opiniones">Opiniones</a><a href="#tarifas">Tarifas</a><a href="#camisetas">Camisetas</a><a href="#como-pedir">Cómo pedir</a><a href="#presupuesto">Presupuesto</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a>
-    </nav>
-  </div>
+  <nav id="menu" aria-label="Menú principal">
+    <div class="w">
+      <div class="sec"><h3>La web</h3><ul>
+        <li><a href="#pulseras">Pulseras</a></li><li><a href="#trabajos">Trabajos</a></li><li><a href="#fotos">Fotos</a></li><li><a href="#opiniones">Opiniones</a></li><li><a href="#tarifas">Tarifas</a></li><li><a href="#camisetas">Camisetas</a></li><li><a href="#como-pedir">Cómo pedir</a></li><li><a href="#presupuesto">Presupuesto</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="#contacto">Contacto</a></li>
+      </ul></div>
+      <div><h3>Pulseras para</h3><ul>
+        <li><a href="/pulseras-murgas-carnaval/">Murgas y Carnaval</a></li><li><a href="/pulseras-comisiones-de-fiestas/">Comisiones de fiestas</a></li><li><a href="/pulseras-cofradias-hermandades/">Cofradías y hermandades</a></li><li><a href="/pulseras-eventos-empresas/">Eventos, carreras y empresas</a></li>
+      </ul></div>
+      <div class="ct"><h3>Hablemos</h3><ul>
+        <li><a href="https://www.instagram.com/pulseracanaria/">Instagram @pulseracanaria</a></li><li><a href="mailto:infopulseracanaria@gmail.com">infopulseracanaria@gmail.com</a></li>
+      </ul><a class="wa-m" href="https://wa.me/34686096248?text=Hola!%20Vengo%20de%20la%20web%20de%20Pulsera%20Canaria%20y%20quer%C3%ADa%20informaci%C3%B3n.">Escríbenos por WhatsApp</a></div>
+    </div>
+  </nav>
 </header>
+<script>{const b=document.getElementById('mb'),m=document.getElementById('menu');const set=o=>{b.setAttribute('aria-expanded',o);m.classList.toggle('open',o);document.body.classList.toggle('mo',o)};b.addEventListener('click',e=>{e.stopPropagation();set(b.getAttribute('aria-expanded')!=='true')});m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});document.addEventListener('click',e=>{if(!e.target.closest('header'))set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('open')){set(false);b.focus()}})}</script>
 
 <style>
 #loader{position:fixed;inset:0;z-index:99;background:var(--navy);color:var(--cream);display:grid;place-items:center;align-content:center;gap:18px;animation:lo .45s cubic-bezier(.7,0,.2,1) 1.6s forwards}
