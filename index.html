@@ -13,6 +13,7 @@
 <meta property="og:url" content="https://pulseracanaria.es/">
 <meta name="google-site-verification" content="_1PmQ_lBRnezVAjQhOrvsjUcGr5BFudhGlCF17EaOhI">
 <link rel="canonical" href="https://pulseracanaria.es/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuál es el pedido mínimo?", "acceptedAnswer": {"@type": "Answer", "text": "En pulseras, 500 unidades. En camisetas, 10 unidades, y puedes mezclar tallas."}}, {"@type": "Question", "name": "¿El diseño se paga aparte?", "acceptedAnswer": {"@type": "Answer", "text": "No. El diseño va incluido en el precio y lo ajustamos hasta que te guste: nombre, escudo, año, lema, colores…"}}, {"@type": "Question", "name": "¿Las pulseras son impresas?", "acceptedAnswer": {"@type": "Answer", "text": "No, son bordadas, con cierre de nudo. Miden 33 × 1,5 cm."}}, {"@type": "Question", "name": "¿Aguantan el agua?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Aguantan el agua, los lavados y el sudor, así que se pueden llevar puestas toda la fiesta (y después)."}}, {"@type": "Question", "name": "¿Cuánto tardan en llegar?", "acceptedAnswer": {"@type": "Answer", "text": "Las pulseras, de 3 a 4 semanas orientativas desde que se aprueba el diseño. Si tienes una fecha concreta, dínosla al escribirnos."}}, {"@type": "Question", "name": "¿El envío está incluido?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, el envío va incluido en la tarifa. Enviamos a toda España, y a Canarias sin aduanas ni sorpresas."}}, {"@type": "Question", "name": "¿Los precios llevan IGIC?", "acceptedAnswer": {"@type": "Answer", "text": "Las tarifas que publicamos son sin IGIC."}}, {"@type": "Question", "name": "¿Cómo se paga?", "acceptedAnswer": {"@type": "Answer", "text": "Cuando apruebas el diseño, se confirma el pedido y se paga por adelantado, por Bizum o transferencia."}}, {"@type": "Question", "name": "¿Puedo pedir varios diseños en un mismo pedido?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. En pulseras se cobra por el total de unidades: por ejemplo, dos diseños de 500 tienen el precio de 1.000 pulseras."}}, {"@type": "Question", "name": "¿Venden pulseras sueltas?", "acceptedAnswer": {"@type": "Answer", "text": "No, trabajamos solo por encargo para grupos, comisiones, clubes y empresas. Si te gusta la pulsera de un grupo, pregunta directamente a ese grupo."}}, {"@type": "Question", "name": "¿Hacen pedidos de más de 1.000 pulseras u otros artículos?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Para más de 1.000 pulseras, tote bags u otros artículos, escríbenos y te pasamos precio."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Pulsera Canaria", "url": "https://pulseracanaria.es/", "logo": "https://pulseracanaria.es/img/logo.png", "image": "https://pulseracanaria.es/img/og.jpg", "description": "Diseño y gestión de la producción y el envío de pulseras de tela bordadas y camisetas personalizadas para murgas, comisiones de fiestas, cofradías, clubes, eventos y empresas en Canarias.", "telephone": "+34686096248", "email": "infopulseracanaria@gmail.com", "areaServed": {"@type": "AdministrativeArea", "name": "Canarias"}, "sameAs": ["https://www.instagram.com/pulseracanaria/"], "knowsAbout": ["pulseras de tela bordadas", "pulseras personalizadas", "merchandising para murgas", "pulseras para comisiones de fiestas", "pulseras para cofradías", "camisetas personalizadas"]}</script>
 <meta name="twitter:card" content="summary_large_image">
 <script>try{if(sessionStorage.getItem('pc-visto'))document.documentElement.classList.add('seen');sessionStorage.setItem('pc-visto','1')}catch(e){}</script>
@@ -251,6 +252,7 @@ header .btn{min-height:40px;padding:0 16px;font-size:15px}
 .isl div{background:var(--navy);color:var(--cream);border-radius:14px;padding:16px 18px;font-weight:700}
 .isl div small{display:block;color:var(--gold);font-weight:600;font-size:13px}
 @media(max-width:700px){.isl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tipos{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}.tipos a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:600;font-size:15px;text-decoration:none}.tipos a:hover{border-color:var(--gold)}
 .cards{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:28px}
 .card{border-radius:26px;padding:clamp(20px,3vw,34px);box-shadow:0 -10px 30px #0E1A3322}
 .card:nth-child(1){background:var(--navy);color:var(--cream)}
@@ -274,6 +276,7 @@ header .btn{min-height:40px;padding:0 16px;font-size:15px}
   <div class="w">
     <h2>Trabajos realizados</h2>
     <p class="lead">Algunos de los diseños que hemos hecho para murgas, fiestas, cofradías, eventos y empresas de Canarias. Cada uno, a la medida del grupo.</p>
+    <nav class="tipos" aria-label="Pulseras por tipo de cliente"><a href="/pulseras-murgas-carnaval/">Pulseras para murgas y carnaval</a><a href="/pulseras-comisiones-de-fiestas/">Pulseras para comisiones de fiestas</a><a href="/pulseras-cofradias-hermandades/">Pulseras para cofradías y hermandades</a><a href="/pulseras-eventos-empresas/">Pulseras para eventos, carreras y empresas</a></nav>
     <ul class="cards" id="cards"></ul>
     <h3 class="also">También han confiado en nosotros</h3>
     <div class="cl" id="clients" aria-label="Clientes que han confiado en nosotros"></div>
@@ -672,6 +675,8 @@ footer{background:var(--navy);color:var(--cream);padding:64px 0 0;border-top:1px
         <ul class="fl fn">
           <li><a href="#pulseras">Pulseras</a></li><li><a href="#trabajos">Trabajos</a></li><li><a href="#fotos">Fotos</a></li><li><a href="#opiniones">Opiniones</a></li><li><a href="#tarifas">Tarifas</a></li><li><a href="#camisetas">Camisetas</a></li><li><a href="#presupuesto">Presupuesto</a></li><li><a href="#preguntas">Preguntas</a></li>
         </ul>
+        <h3 style="margin-top:22px">Pulseras para</h3>
+        <ul class="fl"><li><a href="/pulseras-murgas-carnaval/">Murgas y Carnaval</a></li><li><a href="/pulseras-comisiones-de-fiestas/">Comisiones de fiestas</a></li><li><a href="/pulseras-cofradias-hermandades/">Cofradías y hermandades</a></li><li><a href="/pulseras-eventos-empresas/">Eventos, carreras y empresas</a></li></ul>
       </div>
     </div>
     <div class="fb">
