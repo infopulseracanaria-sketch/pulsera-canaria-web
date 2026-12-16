@@ -119,7 +119,7 @@ header .btn{min-height:40px;padding:0 16px;font-size:15px}
 .mq img{height:clamp(40px,5vw,62px);width:auto;flex:none;border-radius:5px;box-shadow:0 6px 16px #0007;display:block}
 @keyframes mq{to{transform:translateX(-50%)}}
 .strip{background:var(--gold);color:var(--navy);font-weight:700}
-.strip .w{display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:center;padding-block:14px;font-size:15.5px}
+.strip .w{display:flex;justify-content:center;padding-block:18px;font-size:clamp(22px,3.4vw,34px);font-weight:900;letter-spacing:-.01em;text-transform:uppercase;text-align:center;font-variation-settings:"opsz" 32}
 @media(max-width:640px){.top{grid-template-columns:1fr}.badge{position:absolute;right:12px;top:118px;width:96px;height:96px}.badge img{inset:16px;width:64px;height:64px}}
 @media (prefers-reduced-motion:reduce){#loader{display:none}.giant .ln span{transform:none}.arch path{stroke-dashoffset:0}}
 </style>
@@ -144,7 +144,7 @@ header .btn{min-height:40px;padding:0 16px;font-size:15px}
     <ul class="ticks"><li>Diseño incluido</li><li>Bordadas, no impresas</li><li>Envío incluido</li><li>Trato por WhatsApp</li></ul>
   </div>
   <div class="mq" aria-label="Algunas pulseras diseñadas por Pulsera Canaria"><div><img src="img/lega-osas-pulsera-4.jpg" alt=""><img src="img/boceto-la-luz.jpg" alt=""><img src="img/gambusitos-1.jpg" alt=""><img src="img/parranda-machangos-5.jpg" alt=""><img src="img/valledry-fest-6.jpg" alt=""><img src="img/maretas.jpg" alt=""><img src="img/ironicos-pulsera-2.jpg" alt=""><img src="img/boceto-cruz-realejos-1.jpg" alt=""><img src="img/bambas-1.jpg" alt=""><img src="img/lega-osas-pulsera-4.jpg" alt=""><img src="img/boceto-la-luz.jpg" alt=""><img src="img/gambusitos-1.jpg" alt=""><img src="img/parranda-machangos-5.jpg" alt=""><img src="img/valledry-fest-6.jpg" alt=""><img src="img/maretas.jpg" alt=""><img src="img/ironicos-pulsera-2.jpg" alt=""><img src="img/boceto-cruz-realejos-1.jpg" alt=""><img src="img/bambas-1.jpg" alt=""></div><div><img src="img/romeria-1.jpg" alt=""><img src="img/boceto-costaleros-vegueta-1.jpg" alt=""><img src="img/bambones-2-1.jpg" alt=""><img src="img/visita-papa-canarias.jpg" alt=""><img src="img/provital-ok.jpg" alt=""><img src="img/redencion-realejo-bajo-1-4.jpg" alt=""><img src="img/boceto-asenecan.jpg" alt=""><img src="img/majadilla-1.jpg" alt=""><img src="img/mujer-canaria-3.jpg" alt=""><img src="img/romeria-1.jpg" alt=""><img src="img/boceto-costaleros-vegueta-1.jpg" alt=""><img src="img/bambones-2-1.jpg" alt=""><img src="img/visita-papa-canarias.jpg" alt=""><img src="img/provital-ok.jpg" alt=""><img src="img/redencion-realejo-bajo-1-4.jpg" alt=""><img src="img/boceto-asenecan.jpg" alt=""><img src="img/majadilla-1.jpg" alt=""><img src="img/mujer-canaria-3.jpg" alt=""></div></div>
-  <div class="strip"><div class="w"><span>Gran Canaria</span><span>Tenerife</span><span>Fuerteventura</span><span>La Gomera</span><span>Envíos a toda España</span></div></div>
+  <div class="strip"><div class="w"><span>Envíos a toda Canarias</span></div></div>
 </section>
 
 <style>
@@ -275,12 +275,6 @@ header .btn{min-height:40px;padding:0 16px;font-size:15px}
     <ul class="cards" id="cards"></ul>
     <h3 class="also">También han confiado en nosotros</h3>
     <div class="cl" id="clients" aria-label="Clientes que han confiado en nosotros"></div>
-    <div class="isl">
-      <div><small>Hemos trabajado en</small>Gran Canaria</div>
-      <div><small>Hemos trabajado en</small>Tenerife</div>
-      <div><small>Hemos trabajado en</small>Fuerteventura</div>
-      <div><small>Hemos trabajado en</small>La Gomera</div>
-    </div>
   </div>
 </section>
 
@@ -896,7 +890,7 @@ const drawArch=()=>{const sv=$('arch'),ln=sv.parentNode,W=ln.clientWidth,H=ln.cl
     return g.map(r=>`<path pathLength="1" d="M${r.map(q=>[(Xc+(q[0]-cx)*kx*s).toFixed(1),(Yc-(q[1]-cy)*s).toFixed(1)].join(' ')).join('L')}Z"/>`).join('')}).join('');};
 const fit=()=>{document.querySelectorAll('.giant .ln').forEach(l=>{l.style.fontSize='100px';l.style.fontSize=(100*l.parentNode.clientWidth/l.scrollWidth*.99)+'px'});drawArch()};
 fit();new ResizeObserver(fit).observe(document.querySelector('.giant'));document.fonts&&document.fonts.ready.then(fit);
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('section:not(#inicio) h2, section:not(#inicio) .lead, .fact, .feat li, .idea, .uses li, .box, .steps li, .why div, .cl, .isl div, blockquote, details, .models, .cat, .cm3>div, .cm4>*, .qf form, .est, .ph').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)})}
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('section:not(#inicio) h2, section:not(#inicio) .lead, .fact, .feat li, .idea, .uses li, .box, .steps li, .why div, .cl, blockquote, details, .models, .cat, .cm3>div, .cm4>*, .qf form, .est, .ph').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)})}
 const WA='https://wa.me/34686096248?text=';
 const waL=(t,l)=>`<a class="go" href="${WA+encodeURIComponent(t)}">${l||'Seguir por WhatsApp'}</a>`;
 const tabP=`<table>${P.map(([u,p])=>`<tr><td>${nf(u,0)} pulseras</td><td>${eur(p)}</td></tr>`).join('')}</table>`;
