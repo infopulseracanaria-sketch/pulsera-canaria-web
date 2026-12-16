@@ -118,9 +118,9 @@ header .btn{min-height:40px;padding:0 16px;font-size:15px}
 .ticks{display:flex;flex-wrap:wrap;gap:8px 20px;padding:0;margin:20px 0 32px;list-style:none;font-size:15px;color:#d5dbe7}
 .ticks li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:middle}
 .mq{display:grid;gap:14px;padding:6px 0 30px;transform:rotate(-2deg);margin-inline:-20px}
-.mq div{display:flex;gap:14px;width:max-content;animation:mq 70s linear infinite!important}
-.mq div+div{animation-direction:reverse!important;animation-duration:80s!important}
-@media(hover:hover){.mq:hover div{animation-play-state:paused}}
+.mq div{display:flex;gap:14px;overflow:hidden;scrollbar-width:none}
+
+
 .mq img{height:clamp(40px,5vw,62px);width:auto;flex:none;border-radius:5px;box-shadow:0 6px 16px #0007;display:block}
 @keyframes mq{to{transform:translateX(-50%)}}
 .strip{background:var(--gold);color:var(--navy);font-weight:700}
@@ -939,6 +939,11 @@ let greeted=false;
 const botT=o=>{const b=$('bot');b.hidden=!o;$('bot-l').setAttribute('aria-expanded',o);if(o){if(!greeted){greeted=true;say('¡Hola! Soy el asistente de Pulsera Canaria. Pregúntame lo que quieras sobre las pulseras o toca una de las preguntas de abajo.')}setTimeout(()=>$('bot-i').focus({preventScroll:true}),50)}else $('bot-l').focus()};
 $('bot-l').onclick=()=>botT($('bot').hidden);$('bot-x').onclick=()=>botT(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('bot').hidden&&lb.hidden&&lg.hidden)botT(false)});
+{const rows=[...document.querySelectorAll('.mq>div')];let paused=false,last=0;const sp=[90,-80];
+const mq=document.querySelector('.mq');if(matchMedia('(hover:hover)').matches){mq.addEventListener('mouseenter',()=>paused=true);mq.addEventListener('mouseleave',()=>paused=false)}
+rows.forEach((r,i)=>{if(sp[i]<0)r.scrollLeft=r.scrollWidth/2;r._x=r.scrollLeft});
+const tick=t=>{const dt=last?Math.min(t-last,100)/1000:0;last=t;if(!paused&&!document.hidden)rows.forEach((r,i)=>{const h=r.scrollWidth/2;if(!h)return;r._x+=sp[i]*dt;if(r._x>=h)r._x-=h;if(r._x<0)r._x+=h;r.scrollLeft=r._x});requestAnimationFrame(tick)};
+addEventListener('load',()=>rows.forEach((r,i)=>{if(sp[i]<0&&r._x<1){r._x=r.scrollWidth/2}}));requestAnimationFrame(tick)}
 document.querySelectorAll('[data-wa]').forEach(a=>a.href='https://wa.me/34686096248?text='+msg);
 }
 </script>
