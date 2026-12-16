@@ -192,11 +192,7 @@ header .btn{min-height:42px;padding:0 18px;font-size:15px}
 .card:nth-child(2){background:var(--gold);color:var(--navy)}
 .card:nth-child(3){background:#2a4f8f;color:var(--cream)}
 .card:nth-child(4){background:#8E1F2F;color:var(--cream)}
-.card:has(.vm){cursor:pointer}
-.card:not(.open) .gal li:nth-child(n+4){display:none}
-.card.open .vm b{transform:rotate(180deg)}
 .card{transition:transform .25s,box-shadow .25s}
-@media(hover:hover){.card:hover{transform:translateY(-4px);box-shadow:0 -10px 30px #0E1A3322,0 18px 40px #0E1A3340}.card:not(.open):hover .vm b{transform:translateY(3px)}}
 .vm{border:0;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:11px 20px;border-radius:999px;background:var(--cream);color:var(--navy);font-weight:800;font-size:16px}
 .card:nth-child(2) .vm{background:var(--navy);color:var(--cream)}
 .vm b{transition:transform .2s}
@@ -846,8 +842,7 @@ $('tp').innerHTML=P.map(([u,p])=>`<tr><td>${u.toLocaleString('es-ES')}</td><td c
 $('tc').innerHTML=T.map(([u,r,o])=>`<tr><td>${u}</td><td class="n"><strong>${eur(r)}</strong></td><td class="n"><strong>${eur(o)}</strong></td></tr>`).join('');
 const order4=['Murgas y Carnaval','Comisiones de fiestas','Cofradías y hermandades','Eventos, grupos y marcas'];
 const D={'Murgas y Carnaval':['Pulseras con la imagen de la murga para vender en el Carnaval y recaudar fondos.','/pulseras-murgas-carnaval/'],'Comisiones de fiestas':['Con el nombre del pueblo o del barrio, el patrón y el año. Para recaudar y lucir en las fiestas.','/pulseras-comisiones-de-fiestas/'],'Cofradías y hermandades':['Escudos, imágenes y cenefas bordadas para hermandades, cofradías y parroquias.','/pulseras-cofradias-hermandades/'],'Eventos, grupos y marcas':['Festivales, carreras, parrandas, asociaciones y marcas que quieren ofrecer merchandising propio.','/pulseras-eventos-empresas/']};
-$('cards').innerHTML=order4.map((c,k)=>{const g=G.filter(x=>x[0]===c);return `<li class="card" style="--k:${k}"><div class="no">0${k+1}</div><h3>${c}</h3><p>${D[c][0]}</p><ul class="gal">${g.map(([,f,n,d])=>`<li><div class="b" data-lb="${f}" tabindex="0" role="button" aria-label="Ver completa la pulsera de ${n}"><img src="img/${f}.jpg" alt="Pulsera bordada personalizada para ${n}" loading="lazy"></div><h4>${n} <span>· ${d}</span></h4></li>`).join('')}</ul>${g.length>3?`<button type="button" class="vm" aria-expanded="false"><span>Haz clic para ver todos los diseños (${g.length})</span><b aria-hidden="true">↓</b></button>`:''}</li>`}).join('');
-document.querySelectorAll('.card').forEach(c=>{const bt=c.querySelector('.vm');if(!bt)return;const tg=()=>{const o=!c.classList.contains('open');c.classList.toggle('open',o);bt.setAttribute('aria-expanded',o);bt.querySelector('span').textContent=o?'Ver menos':`Haz clic para ver todos los diseños (${c.querySelectorAll('.gal li').length})`;if(!o&&c.getBoundingClientRect().top<0)c.scrollIntoView({block:'start'})};c.addEventListener('click',e=>{if(e.target.closest('[data-lb]'))return;tg()})});
+$('cards').innerHTML=order4.map((c,k)=>{const g=G.filter(x=>x[0]===c);return `<li class="card" style="--k:${k}"><div class="no">0${k+1}</div><h3>${c}</h3><p>${D[c][0]}</p><ul class="gal">${g.map(([,f,n,d])=>`<li><div class="b" data-lb="${f}" tabindex="0" role="button" aria-label="Ver completa la pulsera de ${n}"><img src="img/${f}.jpg" alt="Pulsera bordada personalizada para ${n}" loading="lazy"></div><h4>${n} <span>· ${d}</span></h4></li>`).join('')}</ul></li>`}).join('');
 const cli=c=>`<li>${c[1]?`<img src="img/${c[1]}" alt="${c[0]}">`:c[0]}</li>`;
 const half=20,rowC=a=>`<ul>${[...a,...a].map(cli).join('')}</ul>`;
 $('clients').innerHTML=rowC(C.slice(0,half))+rowC(C.slice(half));
