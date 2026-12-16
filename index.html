@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pulsera Canaria</title>
+<title>Pulseras bordadas personalizadas en Canarias | Pulsera Canaria</title>
 <meta name="description" content="Pulseras de tela bordadas y camisetas personalizadas para murgas, comisiones de fiestas, cofradías, clubes y eventos. Diseño, producción y envío incluidos. Desde Las Palmas de Gran Canaria.">
 <link rel="icon" href="img/logo.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Pulsera Canaria · Pulseras bordadas personalizadas">
+<meta property="og:title" content="Pulseras bordadas personalizadas en Canarias | Pulsera Canaria">
 <meta property="og:description" content="Pulseras de tela bordadas para murgas, fiestas, cofradías, clubes y eventos. Diseño, gestión de producción y envío incluidos. Merchandising personalizado desde 0,65 € la unidad.">
 <meta property="og:image" content="https://pulseracanaria.es/img/og.jpg">
 <meta property="og:url" content="https://pulseracanaria.es/">
 <link rel="canonical" href="https://pulseracanaria.es/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Pulsera Canaria", "url": "https://pulseracanaria.es/", "logo": "https://pulseracanaria.es/img/logo.png", "image": "https://pulseracanaria.es/img/og.jpg", "description": "Diseño y gestión de la producción y el envío de pulseras de tela bordadas y camisetas personalizadas para murgas, comisiones de fiestas, cofradías, clubes, eventos y empresas en Canarias.", "telephone": "+34686096248", "email": "infopulseracanaria@gmail.com", "areaServed": {"@type": "AdministrativeArea", "name": "Canarias"}, "sameAs": ["https://www.instagram.com/pulseracanaria/"], "knowsAbout": ["pulseras de tela bordadas", "pulseras personalizadas", "merchandising para murgas", "pulseras para comisiones de fiestas", "pulseras para cofradías", "camisetas personalizadas"]}</script>
 <meta name="twitter:card" content="summary_large_image">
 <script>try{if(sessionStorage.getItem('pc-visto'))document.documentElement.classList.add('seen');sessionStorage.setItem('pc-visto','1')}catch(e){}</script>
 <style>
@@ -792,7 +793,7 @@ const $=id=>document.getElementById(id);
 $('tp').innerHTML=P.map(([u,p])=>`<tr><td>${u.toLocaleString('es-ES')}</td><td class="n"><strong>${eur(p)}</strong></td><td class="n">${eur(p/u)}</td></tr>`).join('');
 $('tc').innerHTML=T.map(([u,r,o])=>`<tr><td>${u}</td><td class="n"><strong>${eur(r)}</strong></td><td class="n"><strong>${eur(o)}</strong></td></tr>`).join('');
 const D={'Murgas y Carnaval':'Pulseras con la imagen de la murga para vender en el Carnaval y recaudar fondos.','Fiestas y cofradías':'Escudos, patronas y cenefas bordadas para comisiones, hermandades y parroquias.','Eventos, grupos y marcas':'Festivales, carreras, parrandas, asociaciones y marcas que quieren ofrecer merchandising propio y recaudar fondos.'};
-$('cards').innerHTML=[...new Set(G.map(g=>g[0]))].map((c,k)=>`<li class="card" style="--k:${k}"><div class="no">0${k+1}</div><h3>${c}</h3><p>${D[c]}</p><ul class="gal">${G.filter(g=>g[0]===c).map(([,f,n,d])=>`<li><div class="b" data-lb="${f}" tabindex="0" role="button" aria-label="Ver completa la pulsera de ${n}"><img src="img/${f}.jpg" alt="" loading="lazy"></div><h4>${n} <span>· ${d}</span></h4></li>`).join('')}</ul></li>`).join('');
+$('cards').innerHTML=[...new Set(G.map(g=>g[0]))].map((c,k)=>`<li class="card" style="--k:${k}"><div class="no">0${k+1}</div><h3>${c}</h3><p>${D[c]}</p><ul class="gal">${G.filter(g=>g[0]===c).map(([,f,n,d])=>`<li><div class="b" data-lb="${f}" tabindex="0" role="button" aria-label="Ver completa la pulsera de ${n}"><img src="img/${f}.jpg" alt="Pulsera bordada personalizada para ${n}" loading="lazy"></div><h4>${n} <span>· ${d}</span></h4></li>`).join('')}</ul></li>`).join('');
 const cli=c=>`<li>${c[1]?`<img src="img/${c[1]}" alt="${c[0]}">`:c[0]}</li>`;
 const half=20,rowC=a=>`<ul>${[...a,...a].map(cli).join('')}</ul>`;
 $('clients').innerHTML=rowC(C.slice(0,half))+rowC(C.slice(half));
