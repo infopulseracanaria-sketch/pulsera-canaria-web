@@ -32,10 +32,10 @@
 .xm-garland{position:absolute;left:0;right:0;top:100%;height:44px;pointer-events:none;z-index:19;overflow:visible}
 .xm-garland svg{display:block;width:100%;height:100%;overflow:visible}
 .xm-garland .glow{opacity:.9}
-.xm-anim .xm-garland .glow{animation:xmGlow 6s ease-in-out infinite}
-.xm-anim .xm-garland .lit{animation:xmLit 6s ease-in-out infinite}
-@keyframes xmGlow{0%,100%{opacity:.95}50%{opacity:.25}}
-@keyframes xmLit{0%,100%{opacity:1}50%{opacity:.6}}
+.xm-anim .xm-garland .glow{animation:xmGlow 2s linear infinite}
+.xm-anim .xm-garland .lit{animation:xmLit 2s linear infinite}
+@keyframes xmGlow{0%,42%{opacity:.95}46%,70%{opacity:.08}74%,100%{opacity:.95}}
+@keyframes xmLit{0%,42%{opacity:1}46%,70%{opacity:.38}74%,100%{opacity:1}}
 
 /* ---------- Nieve ---------- */
 .xm-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:25}

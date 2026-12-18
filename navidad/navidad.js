@@ -92,11 +92,11 @@
       for (var k = 0; k < n; k++) {
         var x0 = k * seg, x1 = x0 + seg;
         wire += ' Q' + (x0 + seg / 2) + ' ' + (top + sag * 2) + ' ' + x1 + ' ' + top;
-        var bx = x0 + seg / 2, by = top + sag + 2, ci = k % COL.length, d = (k * .22).toFixed(2);
+        var bx = x0 + seg / 2, by = top + sag + 2, ci = k % COL.length, dur = (1.6 + ((k * 37) % 10) / 10).toFixed(2), d = ((k % 2 ? -dur / 2 : 0) - ((k * 53) % 7) / 10).toFixed(2), st = 'animation-delay:' + d + 's;animation-duration:' + dur + 's';
         bulbs += '<g transform="translate(' + bx + ' ' + by + ') rotate(' + ((k % 2 ? 1 : -1) * 6) + ')">'
-          + '<circle class="glow" style="animation-delay:' + d + 's" cx="0" cy="' + (r * 1.9) + '" r="' + (r * 3.2) + '" fill="url(#xg' + ci + ')"/>'
+          + '<circle class="glow" style="' + st + '" cx="0" cy="' + (r * 1.9) + '" r="' + (r * 3.2) + '" fill="url(#xg' + ci + ')"/>'
           + '<rect x="' + (-r * .5) + '" y="0" width="' + r + '" height="' + (r * .9) + '" rx="' + (r * .2) + '" fill="#3a4560"/>'
-          + '<path class="lit" style="animation-delay:' + d + 's" d="M' + (-r * .55) + ' ' + (r * .85) + ' C' + (-r * 1.15) + ' ' + (r * 1.6) + ' ' + (-r * .95) + ' ' + (r * 3) + ' 0 ' + (r * 3.3) + ' C' + (r * .95) + ' ' + (r * 3) + ' ' + (r * 1.15) + ' ' + (r * 1.6) + ' ' + (r * .55) + ' ' + (r * .85) + 'Z" fill="url(#xb' + ci + ')"/>'
+          + '<path class="lit" style="' + st + '" d="M' + (-r * .55) + ' ' + (r * .85) + ' C' + (-r * 1.15) + ' ' + (r * 1.6) + ' ' + (-r * .95) + ' ' + (r * 3) + ' 0 ' + (r * 3.3) + ' C' + (r * .95) + ' ' + (r * 3) + ' ' + (r * 1.15) + ' ' + (r * 1.6) + ' ' + (r * .55) + ' ' + (r * .85) + 'Z" fill="url(#xb' + ci + ')"/>'
           + '<ellipse cx="' + (-r * .3) + '" cy="' + (r * 1.7) + '" rx="' + (r * .18) + '" ry="' + (r * .45) + '" fill="#fff" opacity=".7"/>'
           + '</g>';
       }
