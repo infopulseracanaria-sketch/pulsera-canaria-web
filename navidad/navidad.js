@@ -16,7 +16,7 @@
   var root = document.documentElement;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var pref = null; try { pref = localStorage.getItem('pc-xm-anim'); } catch (e) {}
-  var anim = !reduce && pref !== 'off';
+  var anim = pref === 'on' ? true : (!reduce && pref !== 'off');
   root.classList.add('xm-on', anim ? 'xm-anim' : 'xm-still');
   var NS = 'http://www.w3.org/2000/svg';
   var mobile = function(){ return innerWidth <= 760; };
@@ -187,7 +187,6 @@
     var b = document.createElement('button'); b.type = 'button'; b.className = 'xm-toggle';
     var txt = anim ? 'Desactivar animaciones navideñas' : 'Activar animaciones navideñas';
     b.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' + txt;
-    if (reduce) b.disabled = true, b.title = 'Tu dispositivo tiene activado reducir movimiento';
     b.addEventListener('click', function(){ try { localStorage.setItem('pc-xm-anim', anim ? 'off' : 'on'); } catch (e) {} location.reload(); });
     var spot = document.querySelector('#menu .ct') || document.querySelector('footer .w') || document.querySelector('footer');
     if (spot) spot.appendChild(b);
