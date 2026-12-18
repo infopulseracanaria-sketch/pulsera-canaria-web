@@ -27,6 +27,8 @@
     portada();
     guirnalda();
     ramas();
+    colgantes();
+    lazos();
     boton();
     if (anim) { nieve(); reyes(); }
   });
@@ -187,11 +189,64 @@
       + '<path d="M96 46L98.5 53L106 55L98.5 57L96 64L93.5 57L86 55L93.5 53Z" fill="#E3A92B"/>'
       + '<path d="M24 40L25.6 44.5L30 46L25.6 47.5L24 52L22.4 47.5L18 46L22.4 44.5Z" fill="#F6E3A6"/>'
       + '</svg>';
-    var list = [['#calc', ''], ['#tarifas .box:not(.inc)', ''], ['#presupuesto .est', 'l'], ['.pbox', ''], ['.uses li:first-child', 'l']];
+    var list = [['#calc', ''], ['#tarifas .box:not(.inc)', ''], ['#presupuesto .est', 'l'], ['.pbox', '']];
     list.forEach(function(it){
       var el = document.querySelector(it[0]); if (!el) return;
       if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
       var d = document.createElement('div'); d.className = 'xm-sprig' + (it[1] ? ' ' + it[1] : ''); d.innerHTML = sprig; el.appendChild(d);
+    });
+  }
+
+  /* ---------- Adornos colgando del borde de arriba de cada sección ---------- */
+  var COLS = [['#D62839', '#8E1F2F'], ['#E3A92B', '#a87612'], ['#2a6fd6', '#18407e'], ['#2BB673', '#17734a']];
+  function bola(x, len, c, k){
+    var r = 11, id = 'xo' + k;
+    return '<g class="sw" style="transform-origin:' + x + 'px 0;animation-delay:-' + (k * .7 % 3).toFixed(1) + 's">'
+      + '<line x1="' + x + '" y1="0" x2="' + x + '" y2="' + (len - r - 3) + '" stroke="#c9a24a" stroke-width="1.2"/>'
+      + '<defs><radialGradient id="' + id + '" cx="35%" cy="32%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".25" stop-color="' + c[0] + '"/><stop offset="1" stop-color="' + c[1] + '"/></radialGradient></defs>'
+      + '<rect x="' + (x - 3.5) + '" y="' + (len - r - 5) + '" width="7" height="5" rx="1.2" fill="#E3A92B"/>'
+      + '<circle cx="' + x + '" cy="' + len + '" r="' + r + '" fill="url(#' + id + ')"/>'
+      + '<path d="M' + (x - r + 2) + ' ' + (len + 1) + 'Q' + x + ' ' + (len + 5) + ' ' + (x + r - 2) + ' ' + (len + 1) + '" stroke="#fff" stroke-opacity=".35" stroke-width="1.2" fill="none"/>'
+      + '</g>';
+  }
+  function estrella(x, len, k){
+    return '<g class="sw" style="transform-origin:' + x + 'px 0;animation-delay:-' + (k * .9 % 3).toFixed(1) + 's">'
+      + '<line x1="' + x + '" y1="0" x2="' + x + '" y2="' + (len - 12) + '" stroke="#c9a24a" stroke-width="1.2"/>'
+      + '<path d="M' + x + ' ' + (len - 13) + 'L' + (x + 3.8) + ' ' + (len - 4) + 'L' + (x + 13) + ' ' + (len - 3) + 'L' + (x + 6) + ' ' + (len + 3.5) + 'L' + (x + 8.5) + ' ' + (len + 13) + 'L' + x + ' ' + (len + 8) + 'L' + (x - 8.5) + ' ' + (len + 13) + 'L' + (x - 6) + ' ' + (len + 3.5) + 'L' + (x - 13) + ' ' + (len - 3) + 'L' + (x - 3.8) + ' ' + (len - 4) + 'Z" fill="#F2B33D" stroke="#a87612" stroke-width="1"/>'
+      + '</g>';
+  }
+  function colgantes(){
+    var secs = [].slice.call(document.querySelectorAll('main section[id], body > section[id], main > section, .lp section'))
+      .filter(function(s, i, a){ return a.indexOf(s) === i && s.id !== 'inicio' && s.id !== 'bot' && !s.classList.contains('hero'); });
+    secs.forEach(function(s, i){
+      var h2 = s.querySelector('h2'); if (!h2) return;
+      var free = h2.getBoundingClientRect().top - s.getBoundingClientRect().top - 14;
+      if (free < 44) return;
+      var L = Math.min(free, mobile() ? 70 : 90), n = mobile() ? 2 : 3, gap = 34;
+      var W = gap * (n - 1) + 40, x0 = 20, svg = '';
+      var lens = [L * .78, L, L * .6];
+      for (var k = 0; k < n; k++) {
+        var x = x0 + k * gap, seed = i * 3 + k;
+        svg += (seed % 4 === 2) ? estrella(x, lens[k] - 12, seed) : bola(x, lens[k] - 12, COLS[seed % COLS.length], seed);
+      }
+      var d = document.createElement('div'); d.className = 'xm-hang'; d.setAttribute('aria-hidden', 'true');
+      d.style[i % 2 ? 'left' : 'right'] = mobile() ? '5%' : '7%';
+      d.innerHTML = '<svg width="' + W + '" height="' + (L + 6) + '" viewBox="0 0 ' + W + ' ' + (L + 6) + '">' + svg + '</svg>';
+      if (getComputedStyle(s).position === 'static') s.style.position = 'relative';
+      s.appendChild(d);
+    });
+  }
+
+  /* ---------- Lazos rojos en las esquinas de las tarjetas ---------- */
+  function lazos(){
+    var lazo = '<svg viewBox="0 0 60 50" aria-hidden="true"><path d="M30 22C22 8 6 6 6 18C6 28 20 28 30 22Z" fill="#D62839"/><path d="M30 22C38 8 54 6 54 18C54 28 40 28 30 22Z" fill="#B71F30"/><path d="M28 24L20 46L26 42L30 48L31 25Z" fill="#B71F30"/><path d="M32 24L40 46L34 42L30 48L29 25Z" fill="#D62839"/><circle cx="30" cy="22" r="5.5" fill="#E3A92B"/><path d="M12 16C16 12 22 13 26 18" stroke="#fff" stroke-opacity=".35" stroke-width="1.5" fill="none"/></svg>';
+    var list = [['.fact', 'tl'], ['.steps li', 'tr']];
+    list.forEach(function(it){
+      [].forEach.call(document.querySelectorAll(it[0]), function(el, k){
+        if (it[0] === '.fact' && k % 2) return;          // uno sí, uno no, para que no recargue
+        if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+        var d = document.createElement('div'); d.className = 'xm-bow ' + it[1]; d.innerHTML = lazo; el.appendChild(d);
+      });
     });
   }
 
