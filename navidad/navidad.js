@@ -1,0 +1,195 @@
+/* ============================================================
+   CAMPAÑA NAVIDAD Y REYES · Pulsera Canaria
+   Configuración: cambia "activa", "desde" o "hasta".
+   Para probar fuera de fechas: añade ?navidad=on a la dirección
+   (o ?navidad=off para verla sin decoración).
+   ============================================================ */
+(function(){
+  var CAMPANA = { activa: true, desde: '2026-12-01', hasta: '2027-01-07' };
+
+  var q = (location.search.match(/[?&]navidad=(on|off)/) || [])[1];
+  var hoy = new Date(), ymd = hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0') + '-' + String(hoy.getDate()).padStart(2, '0');
+  var on = q ? q === 'on' : (CAMPANA.activa && ymd >= CAMPANA.desde && ymd <= CAMPANA.hasta);
+  if (!on) return;
+
+  var BASE = (document.currentScript && document.currentScript.src) ? document.currentScript.src.replace(/navidad\.js.*$/, '') : '/navidad/';
+  var root = document.documentElement;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pref = null; try { pref = localStorage.getItem('pc-xm-anim'); } catch (e) {}
+  var anim = !reduce && pref !== 'off';
+  root.classList.add('xm-on', anim ? 'xm-anim' : 'xm-still');
+  var NS = 'http://www.w3.org/2000/svg';
+  var mobile = function(){ return innerWidth <= 760; };
+
+  function ready(fn){ if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
+
+  ready(function(){
+    portada();
+    guirnalda();
+    ramas();
+    boton();
+    if (anim) { nieve(); reyes(); }
+  });
+
+  /* ---------- Portada: vídeo, estrellas y gorro ---------- */
+  function portada(){
+    var hero = document.getElementById('inicio');
+    if (!hero) return;
+    var bg = document.createElement('div');
+    bg.className = 'xm-bg'; bg.setAttribute('aria-hidden', 'true');
+    var save = navigator.connection && navigator.connection.saveData;
+    if (anim && !save) {
+      var v = document.createElement('video');
+      v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('autoplay', '');
+      v.preload = 'auto'; v.poster = BASE + 'reyes.jpg'; v.src = BASE + 'reyes.mp4';
+      bg.appendChild(v);
+      var p = v.play && v.play(); if (p && p.catch) p.catch(function(){});
+      document.addEventListener('visibilitychange', function(){ if (document.hidden) v.pause(); else { var r = v.play(); if (r && r.catch) r.catch(function(){}); } });
+    } else {
+      var im = document.createElement('img'); im.className = 'xm-poster'; im.alt = ''; im.src = BASE + 'reyes.jpg'; bg.appendChild(im);
+    }
+    [[78,12,0],[86,22,.8],[70,8,1.6],[93,14,2.2],[63,18,.4],[82,32,1.2]].forEach(function(s){
+      var t = document.createElementNS(NS, 'svg'); t.setAttribute('class', 'xm-tw'); t.setAttribute('viewBox', '0 0 20 20');
+      t.style.left = s[0] + '%'; t.style.top = s[1] + '%'; t.style.animationDelay = s[2] + 's';
+      t.innerHTML = '<path d="M10 0L12 8L20 10L12 12L10 20L8 12L0 10L8 8Z"/>';
+      bg.appendChild(t);
+    });
+    hero.insertBefore(bg, hero.firstChild);
+
+    var h = hero.querySelector('.giant'), l1 = h && h.querySelector('.l1');
+    if (!l1) return;
+    var hat = document.createElement('div'); hat.className = 'xm-hat'; hat.setAttribute('aria-hidden', 'true');
+    hat.innerHTML = '<img src="' + BASE + 'gorro.png" alt="" width="563" height="577">';
+    h.style.position = 'relative'; h.appendChild(hat);
+    function place(){
+      var fs = parseFloat(getComputedStyle(l1).fontSize) || 100;
+      var hr = h.getBoundingClientRect(), lr = l1.getBoundingClientRect(), pw = fs * .8;
+      hat.style.width = pw + 'px';
+      hat.style.left = Math.max(lr.left - hr.left - fs * .14, 4 - hr.left) + 'px';
+      hat.style.top = (lr.top - hr.top - pw * .4) + 'px';
+    }
+    var go = function(){ requestAnimationFrame(place); };
+    addEventListener('resize', go);
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(function(){ go(); setTimeout(go, 300); setTimeout(go, 1200); });
+  }
+
+  /* ---------- Guirnalda de luces bajo la cabecera ---------- */
+  function guirnalda(){
+    var head = document.querySelector('header');
+    if (!head) return;
+    var g = document.createElement('div'); g.className = 'xm-garland'; g.setAttribute('aria-hidden', 'true');
+    head.appendChild(g);
+    var COL = ['#FFE7A8', '#F2B33D', '#E0393E', '#FFE7A8', '#4D8DFF', '#F2B33D', '#E0393E', '#FFE7A8'];
+    function draw(){
+      var W = head.getBoundingClientRect().width, H = mobile() ? 30 : 44, gap = mobile() ? 38 : 54;
+      var n = Math.max(6, Math.round(W / gap)), seg = W / n, r = mobile() ? 4.2 : 5.6;
+      var top = 2, sag = H * .38, wire = 'M0 ' + top, defs = '', bulbs = '';
+      COL.forEach(function(c, i){
+        defs += '<radialGradient id="xb' + i + '" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="' + c + '"/><stop offset="1" stop-color="' + c + '" stop-opacity=".85"/></radialGradient>'
+             + '<radialGradient id="xg' + i + '"><stop offset="0" stop-color="' + c + '" stop-opacity=".75"/><stop offset="1" stop-color="' + c + '" stop-opacity="0"/></radialGradient>';
+      });
+      for (var k = 0; k < n; k++) {
+        var x0 = k * seg, x1 = x0 + seg;
+        wire += ' Q' + (x0 + seg / 2) + ' ' + (top + sag * 2) + ' ' + x1 + ' ' + top;
+        var bx = x0 + seg / 2, by = top + sag + 2, ci = k % COL.length, d = (k * .22).toFixed(2);
+        bulbs += '<g transform="translate(' + bx + ' ' + by + ') rotate(' + ((k % 2 ? 1 : -1) * 6) + ')">'
+          + '<circle class="glow" style="animation-delay:' + d + 's" cx="0" cy="' + (r * 1.9) + '" r="' + (r * 3.2) + '" fill="url(#xg' + ci + ')"/>'
+          + '<rect x="' + (-r * .5) + '" y="0" width="' + r + '" height="' + (r * .9) + '" rx="' + (r * .2) + '" fill="#3a4560"/>'
+          + '<path class="lit" style="animation-delay:' + d + 's" d="M' + (-r * .55) + ' ' + (r * .85) + ' C' + (-r * 1.15) + ' ' + (r * 1.6) + ' ' + (-r * .95) + ' ' + (r * 3) + ' 0 ' + (r * 3.3) + ' C' + (r * .95) + ' ' + (r * 3) + ' ' + (r * 1.15) + ' ' + (r * 1.6) + ' ' + (r * .55) + ' ' + (r * .85) + 'Z" fill="url(#xb' + ci + ')"/>'
+          + '<ellipse cx="' + (-r * .3) + '" cy="' + (r * 1.7) + '" rx="' + (r * .18) + '" ry="' + (r * .45) + '" fill="#fff" opacity=".7"/>'
+          + '</g>';
+      }
+      g.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none"><defs>' + defs + '</defs><path d="' + wire + '" fill="none" stroke="#1d2740" stroke-width="2"/><path d="' + wire + '" fill="none" stroke="#56627e" stroke-width=".8" transform="translate(0 -.6)"/>' + bulbs + '</svg>';
+    }
+    draw();
+    var t; addEventListener('resize', function(){ clearTimeout(t); t = setTimeout(draw, 150); });
+  }
+
+  /* ---------- Nieve ---------- */
+  function nieve(){
+    var c = document.createElement('canvas'); c.className = 'xm-snow'; c.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(c);
+    var ctx = c.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1), W, H, F = [];
+    function size(){
+      W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = mobile() ? 22 : 55;
+      while (F.length < n) F.push(flake(true));
+      F.length = n;
+    }
+    function flake(any){ return { x: Math.random() * W, y: any ? Math.random() * H : -10, r: .8 + Math.random() * 2.2, s: .25 + Math.random() * .6, a: Math.random() * 6.28, w: .3 + Math.random() * .6, o: .25 + Math.random() * .4 }; }
+    var last = 0, run = true;
+    function step(t){
+      if (!run) return;
+      var dt = Math.min(50, t - (last || t)) / 16.7; last = t;
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < F.length; i++) {
+        var f = F[i]; f.y += f.s * dt; f.a += .012 * dt; f.x += Math.sin(f.a) * f.w * .5 * dt;
+        if (f.y > H + 6) { F[i] = flake(false); continue; }
+        ctx.globalAlpha = f.o; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
+      }
+      requestAnimationFrame(step);
+    }
+    size(); addEventListener('resize', size);
+    document.addEventListener('visibilitychange', function(){ run = !document.hidden; if (run) { last = 0; requestAnimationFrame(step); } });
+    requestAnimationFrame(step);
+  }
+
+  /* ---------- Reyes Magos cruzando la parte de abajo ---------- */
+  function reyes(){
+    var camel = '<path d="M12 30C9 28 10 24 14 23L24 22C29 22 31 26 31 31C31 38 33 46 38 52C41 56 45 58 50 57C56 46 66 38 76 38C86 38 92 46 98 50C106 50 116 52 122 60C124 63 125 68 123 72L121 70C121 75 119 78 115 80L117 98L119 112H114L112 98L108 82C100 84 94 84 88 82L90 98L92 112H87L84 98L82 82C74 82 66 82 60 80L60 98L62 112H57L55 98L53 80C50 79 47 77 45 74L44 98L46 112H41L39 98L39 72C35 66 31 58 27 48C25 42 24 36 22 32L16 33Z"/>';
+    function king(x, k, gift, cape){
+      return '<g transform="translate(' + x + ' 8)"><g class="k k' + k + '">'
+        + '<g fill="#0E1A33" stroke="#E3A92B" stroke-opacity=".55" stroke-width="1.3" stroke-linejoin="round">'
+        + camel
+        + '<path d="M80 18C90 24 95 36 97 47L83 42Z"/>'
+        + '<path d="M66 41C66 30 68 20 74 14C80 20 82 30 82 41Z"/>'
+        + '<circle cx="74" cy="10" r="4.6"/>'
+        + '<path d="M60 44C70 51 84 51 94 44L94 52C84 59 70 59 60 52Z"/>'
+        + '</g>'
+        + '<path d="M60 47C70 53 84 53 94 47" fill="none" stroke="' + cape + '" stroke-width="2.4" opacity=".9"/>'
+        + '<path d="M69.3 6.5L70.3 .5L72.4 4L74 -.5L75.6 4L77.7 .5L78.7 6.5Z" fill="#E3A92B"/>'
+        + gift
+        + '</g></g>';
+    }
+    var g1 = '<rect x="60" y="22" width="8" height="7" rx="1" fill="#E3A92B"/><path d="M64 22V29M60 25.5H68" stroke="#0E1A33" stroke-width="1"/>';
+    var g2 = '<path d="M58 28L62 20L66 28Z" fill="#E3A92B"/><circle cx="62" cy="19" r="1.6" fill="#E3A92B"/>';
+    var g3 = '<ellipse cx="63" cy="25" rx="4.5" ry="3.5" fill="#E3A92B"/><rect x="61.5" y="19.5" width="3" height="3" fill="#E3A92B"/>';
+    var svg = '<svg class="xm-caravan" viewBox="-10 -10 560 140" aria-hidden="true">'
+      + '<g class="star"><circle cx="18" cy="22" r="16" fill="#F6E3A6" opacity=".18"/><path d="M18 2L21.5 18.5L38 22L21.5 25.5L18 42L14.5 25.5L-2 22L14.5 18.5Z" fill="#FFF3C9" stroke="#E3A92B" stroke-width="1.2"/></g>'
+      + '<path d="M30 24L120 60" stroke="#F6E3A6" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>'
+      + king(60, 1, g1, '#E0393E') + king(220, 2, g2, '#4D8DFF') + king(380, 3, g3, '#2BB673')
+      + '</svg>';
+    var wrap = document.createElement('div'); wrap.className = 'xm-reyes'; wrap.setAttribute('aria-hidden', 'true'); wrap.innerHTML = svg;
+    document.body.appendChild(wrap);
+  }
+
+  /* ---------- Ramas de abeto con adorno ---------- */
+  function ramas(){
+    var sprig = '<svg viewBox="0 0 120 90" aria-hidden="true">'
+      + '<path d="M4 18C30 14 62 16 116 30" stroke="#5a3b20" stroke-width="3" fill="none" stroke-linecap="round"/>'
+      + (function(){ var s = ''; for (var i = 0; i < 16; i++) { var t = i / 15, x = 8 + t * 104, y = 17 + t * t * 12; var l = 16 - t * 6;
+          s += '<path d="M' + x + ' ' + y + 'l' + (-l * .5) + ' ' + (-l * .7) + 'M' + x + ' ' + y + 'l' + (-l * .55) + ' ' + (l * .6) + 'M' + (x + 3) + ' ' + y + 'l' + (-l * .3) + ' ' + (-l * .85) + 'M' + (x + 3) + ' ' + y + 'l' + (-l * .35) + ' ' + (l * .8) + '" stroke="' + (i % 2 ? '#1f6b3a' : '#2c8a4b') + '" stroke-width="2.2" stroke-linecap="round"/>'; } return s; })()
+      + '<g class="orn"><path d="M60 30V46" stroke="#E3A92B" stroke-width="1.2"/><circle cx="60" cy="56" r="11" fill="#D62839"/><circle cx="56" cy="52" r="3" fill="#fff" opacity=".55"/><rect x="56.5" y="43" width="7" height="4" rx="1" fill="#E3A92B"/></g>'
+      + '<path d="M96 46L98.5 53L106 55L98.5 57L96 64L93.5 57L86 55L93.5 53Z" fill="#E3A92B"/>'
+      + '<path d="M24 40L25.6 44.5L30 46L25.6 47.5L24 52L22.4 47.5L18 46L22.4 44.5Z" fill="#F6E3A6"/>'
+      + '</svg>';
+    var list = [['#calc', ''], ['#tarifas .box:not(.inc)', ''], ['#presupuesto .est', 'l'], ['.pbox', ''], ['.uses li:first-child', 'l']];
+    list.forEach(function(it){
+      var el = document.querySelector(it[0]); if (!el) return;
+      if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+      var d = document.createElement('div'); d.className = 'xm-sprig' + (it[1] ? ' ' + it[1] : ''); d.innerHTML = sprig; el.appendChild(d);
+    });
+  }
+
+  /* ---------- Botón para activar / desactivar animaciones ---------- */
+  function boton(){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'xm-toggle';
+    var txt = anim ? 'Desactivar animaciones navideñas' : 'Activar animaciones navideñas';
+    b.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' + txt;
+    if (reduce) b.disabled = true, b.title = 'Tu dispositivo tiene activado reducir movimiento';
+    b.addEventListener('click', function(){ try { localStorage.setItem('pc-xm-anim', anim ? 'off' : 'on'); } catch (e) {} location.reload(); });
+    var spot = document.querySelector('#menu .ct') || document.querySelector('footer .w') || document.querySelector('footer');
+    if (spot) spot.appendChild(b);
+  }
+})();

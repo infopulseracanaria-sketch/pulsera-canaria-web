@@ -1,0 +1,82 @@
+/* ============================================================
+   CAMPAÑA NAVIDAD Y REYES · Pulsera Canaria
+   Todo lo de este archivo solo se aplica con la clase .xm-on
+   (la pone navidad.js entre las fechas de la campaña).
+   Para quitar la campaña: borrar las 2 líneas que cargan
+   navidad.css y navidad.js en cada página, o cambiar
+   activa:false en navidad.js.
+   ============================================================ */
+
+/* ---------- Portada: vídeo de los Reyes de fondo ---------- */
+.xm-on #inicio{position:relative;padding-top:64px}
+.xm-on #inicio>.w{z-index:1}
+.xm-bg{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.xm-bg video,.xm-bg img.xm-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 40%;opacity:.9}
+.xm-bg::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,#0E1A33e0 0%,#0E1A33a6 40%,#0E1A3333 75%,#0E1A3310 100%),
+  linear-gradient(0deg,#0E1A33 0%,#0E1A3300 20%),
+  linear-gradient(180deg,#0E1A3399 0%,#0E1A3300 18%)}
+/* estrellitas doradas en el cielo de la portada */
+.xm-tw{position:absolute;z-index:1;width:14px;height:14px;pointer-events:none}
+.xm-tw path{fill:#F6E3A6}
+.xm-anim .xm-tw{animation:xmTw 3.2s ease-in-out infinite}
+@keyframes xmTw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+
+/* ---------- Gorro sobre la P ---------- */
+.xm-hat{position:absolute;z-index:4;pointer-events:none;opacity:0;animation:xmHat .6s ease forwards;animation-delay:calc(var(--d,.2s) + .9s);transform-origin:70% 100%;filter:drop-shadow(0 6px 10px #0008)}
+.xm-hat img{width:100%;height:auto;display:block}
+@keyframes xmHat{from{opacity:0;transform:translateY(-30px) rotate(-26deg)}to{opacity:1;transform:rotate(-10deg)}}
+
+/* ---------- Guirnalda de luces bajo la cabecera ---------- */
+.xm-on header{position:sticky}
+.xm-garland{position:absolute;left:0;right:0;top:100%;height:44px;pointer-events:none;z-index:19;overflow:visible}
+.xm-garland svg{display:block;width:100%;height:100%;overflow:visible}
+.xm-garland .glow{opacity:.9}
+.xm-anim .xm-garland .glow{animation:xmGlow 6s ease-in-out infinite}
+.xm-anim .xm-garland .lit{animation:xmLit 6s ease-in-out infinite}
+@keyframes xmGlow{0%,100%{opacity:.95}50%{opacity:.25}}
+@keyframes xmLit{0%,100%{opacity:1}50%{opacity:.6}}
+
+/* ---------- Nieve ---------- */
+.xm-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:25}
+
+/* ---------- Reyes Magos cruzando abajo ---------- */
+.xm-reyes{position:fixed;left:0;right:0;bottom:0;height:86px;pointer-events:none;z-index:30;overflow:hidden}
+.xm-caravan{position:absolute;bottom:4px;left:0;height:78px;width:312px;transform:translateX(100vw);will-change:transform}
+.xm-anim .xm-caravan{animation:xmRide 46s linear infinite;animation-delay:4s}
+@keyframes xmRide{0%{transform:translateX(100vw)}62%{transform:translateX(-110%)}100%{transform:translateX(-110%)}}
+.xm-caravan .k{animation:xmBob 1.1s ease-in-out infinite}
+.xm-caravan .k2{animation-delay:-.35s}.xm-caravan .k3{animation-delay:-.7s}
+@keyframes xmBob{50%{transform:translateY(-1.6px)}}
+.xm-caravan .star{animation:xmTw 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.xm-still .xm-reyes{display:none}
+
+/* ---------- Ramas de abeto en las cajas principales ---------- */
+.xm-sprig{position:absolute;top:-30px;right:-18px;width:128px;height:96px;pointer-events:none;z-index:3;filter:drop-shadow(0 4px 6px #0005)}
+.xm-sprig.l{right:auto;left:-14px;transform:scaleX(-1)}
+.xm-anim .xm-sprig .orn{animation:xmSwing 3s ease-in-out infinite;transform-box:view-box;transform-origin:60px 30px}
+@keyframes xmSwing{50%{transform:rotate(5deg)}}
+
+/* ---------- Botón para desactivar animaciones ---------- */
+.xm-toggle{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:none;border:1.5px solid #ffffff4d;color:var(--cream,#F6F1E7);border-radius:999px;padding:9px 14px;font:600 14px/1 inherit;font-family:inherit;cursor:pointer}
+.xm-toggle:hover{background:#ffffff14}
+.xm-toggle:focus-visible{outline:3px solid #E3A92B;outline-offset:3px}
+.xm-toggle svg{flex:none}
+
+/* ---------- Móvil y tablet ---------- */
+@media(max-width:760px){
+  .xm-on #inicio{padding-top:52px}
+  .xm-bg video,.xm-bg img.xm-poster{object-position:72% 50%;opacity:.85}
+  .xm-bg::after{background:linear-gradient(180deg,#0E1A3399 0%,#0E1A33b3 30%,#0E1A33b3 52%,#0E1A3340 72%,#0E1A3340 88%,#0E1A33 100%)}
+  .xm-garland{height:30px}
+  .xm-reyes{height:58px}.xm-caravan{height:52px;width:208px}
+  .xm-sprig{width:88px;height:66px;top:-20px;right:-8px}
+  .xm-sprig.l{left:-8px}
+}
+
+/* ---------- Movimiento reducido o animaciones desactivadas ---------- */
+@media(prefers-reduced-motion:reduce){
+  .xm-tw,.xm-garland .glow,.xm-garland .lit,.xm-caravan,.xm-caravan .k,.xm-sprig .orn,.xm-hat{animation:none!important}
+  .xm-hat{opacity:1;transform:rotate(-10deg)}
+}
+.xm-still .xm-hat{animation:none;opacity:1;transform:rotate(-10deg)}
