@@ -71,6 +71,33 @@
 .xm-bow.tl{top:-12px;left:-10px;transform:rotate(-14deg)}
 .xm-bow.tr{top:-12px;right:-10px;transform:rotate(12deg)}
 
+/* ---------- Barra de campaña ---------- */
+.xm-bar{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 16px;background:linear-gradient(90deg,#8E1F2F,#D62839 50%,#8E1F2F);color:#F6F1E7;font-size:14px;line-height:1.3;text-align:center;text-decoration:none;position:relative;z-index:21}
+.xm-bar b{color:#FFE7A8}.xm-bar u{text-underline-offset:3px}
+.xm-bar:hover u{color:#FFE7A8}
+.xm-anim .xm-bar svg{animation:xmTw 2.6s ease-in-out infinite}
+@media(max-width:520px){.xm-bar{font-size:12.5px;padding:7px 10px;gap:6px}}
+
+/* ---------- Nieve sobre la franja dorada ---------- */
+.xm-snowcap{position:absolute;left:0;right:0;top:-2px;height:18px;pointer-events:none;z-index:2;filter:drop-shadow(0 2px 2px #0002)}
+.xm-snowcap svg{display:block;width:100%;height:100%}
+
+/* ---------- Acebo en opiniones ---------- */
+.xm-holly{position:absolute;top:8px;right:10px;width:54px;height:40px;pointer-events:none;z-index:3}
+.xm-holly svg{display:block;width:100%;height:100%}
+
+/* ---------- Pie de página ---------- */
+.xm-foot{position:absolute;left:0;right:0;top:-12px;height:30px;pointer-events:none;z-index:3}
+.xm-foot svg{position:absolute;inset:0;width:100%;height:100%}
+.xm-gifts{position:absolute;right:4%;top:-74px;width:132px;height:70px;pointer-events:none;z-index:2;filter:drop-shadow(0 6px 8px #0004)}
+.xm-gifts svg{display:block;width:100%;height:100%}
+@media(max-width:760px){.xm-gifts{width:100px;height:54px;top:-58px}}
+
+/* ---------- Chispitas del ratón ---------- */
+.xm-spark{position:fixed;width:12px;height:12px;margin:-6px 0 0 -6px;pointer-events:none;z-index:60;animation:xmSpark .9s ease-out forwards}
+.xm-spark svg{display:block;width:100%;height:100%}
+@keyframes xmSpark{0%{opacity:1;transform:scale(1) translateY(0)}100%{opacity:0;transform:scale(.3) translateY(14px) rotate(90deg)}}
+
 /* ---------- Botón para desactivar animaciones ---------- */
 .xm-toggle{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:none;border:1.5px solid #ffffff4d;color:var(--cream,#F6F1E7);border-radius:999px;padding:9px 14px;font:600 14px/1 inherit;font-family:inherit;cursor:pointer}
 .xm-toggle:hover{background:#ffffff14}
@@ -107,5 +134,7 @@
   .xm-anim .xm-caravan .star{animation:xmTw 2.4s ease-in-out infinite!important}
   .xm-anim .xm-sprig .orn{animation:xmSwing 3s ease-in-out infinite!important}
   .xm-anim .xm-hang .sw{animation:xmSw 3.6s ease-in-out infinite!important}
+  .xm-anim .xm-bar svg{animation:xmTw 2.6s ease-in-out infinite!important}
+  .xm-anim .xm-spark{animation:xmSpark .9s ease-out forwards!important}
   .xm-anim .xm-hat.ok{animation:xmHat .6s ease forwards!important}
 }

@@ -29,8 +29,12 @@
     ramas();
     colgantes();
     lazos();
+    barra();
+    nieveFranja();
+    acebo();
+    pie();
     boton();
-    if (anim) { nieve(); reyes(); }
+    if (anim) { nieve(); reyes(); chispas(); }
   });
 
   /* ---------- Portada: vídeo, estrellas y gorro ---------- */
@@ -248,6 +252,79 @@
         var d = document.createElement('div'); d.className = 'xm-bow ' + it[1]; d.innerHTML = lazo; el.appendChild(d);
       });
     });
+  }
+
+  /* ---------- Barra de campaña arriba del todo ---------- */
+  function barra(){
+    var head = document.querySelector('header'); if (!head) return;
+    var star = '<svg width="12" height="12" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0L12 8L20 10L12 12L10 20L8 12L0 10L8 8Z" fill="#E3A92B"/></svg>';
+    var a = document.createElement('a'); a.className = 'xm-bar';
+    a.href = document.getElementById('presupuesto') ? '#presupuesto' : '/#presupuesto';
+    a.innerHTML = star + '<span><b>Felices fiestas</b> · Ya preparamos los pedidos de 2027: <u>pide tu presupuesto</u></span>' + star;
+    head.parentNode.insertBefore(a, head);
+  }
+
+  /* ---------- Nieve acumulada encima de la franja dorada ---------- */
+  function nieveFranja(){
+    [].forEach.call(document.querySelectorAll('.strip'), function(el){
+      if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+      var d = document.createElement('div'); d.className = 'xm-snowcap'; d.setAttribute('aria-hidden', 'true');
+      // borde ondulado de nieve
+      var dd = 'M0 0H1200V12', x = 1200, k = 0;
+      while (x > 0) { var w2 = 36 + (k * 29 % 46), h2 = 7 + (k * 11 % 10); dd += ' Q' + (x - w2 / 2) + ' ' + (12 + h2) + ' ' + Math.max(0, x - w2) + ' 12'; x -= w2; k++; }
+      dd += 'Z';
+      d.innerHTML = '<svg viewBox="0 0 1200 30" preserveAspectRatio="none"><path d="' + dd + '" fill="#fff"/><path d="' + dd + '" fill="none" stroke="#dfe7f2" stroke-width="1.5"/></svg>';
+      el.appendChild(d);
+    });
+  }
+
+  /* ---------- Acebo en las tarjetas de opiniones ---------- */
+  function acebo(){
+    var hol = '<svg viewBox="0 0 64 48" aria-hidden="true"><path d="M30 26C22 18 10 20 4 12C10 13 12 8 16 10C17 6 22 7 23 4C26 10 30 16 30 26Z" fill="#1f7a43"/><path d="M30 26C24 20 26 10 20 2" stroke="#145c31" stroke-width="1" fill="none"/><path d="M34 26C42 18 54 20 60 12C54 13 52 8 48 10C47 6 42 7 41 4C38 10 34 16 34 26Z" fill="#2c8a4b"/><path d="M34 26C40 20 38 10 44 2" stroke="#1f7a43" stroke-width="1" fill="none"/><circle cx="28" cy="30" r="5" fill="#D62839"/><circle cx="36" cy="30" r="5" fill="#C21F31"/><circle cx="32" cy="36" r="5" fill="#E0393E"/><circle cx="30.5" cy="34.5" r="1.4" fill="#fff" opacity=".6"/></svg>';
+    [].forEach.call(document.querySelectorAll('#opiniones .car > li, .qs figure'), function(f, i){
+      if (i % 2) return;
+      if (getComputedStyle(f).position === 'static') f.style.position = 'relative';
+      var d = document.createElement('div'); d.className = 'xm-holly'; d.innerHTML = hol; f.appendChild(d);
+    });
+  }
+
+  /* ---------- Pie de página: guirnalda de abeto, bolas y regalos ---------- */
+  function pie(){
+    var f = document.querySelector('footer'); if (!f) return;
+    if (getComputedStyle(f).position === 'static') f.style.position = 'relative';
+    var W = 1200, g = '', k;
+    for (k = 0; k <= 120; k++) {
+      var x = k * 10, y = 10 + Math.sin(k / 6) * 4, l = 9 + (k % 3) * 2, c = k % 2 ? '#1f7a43' : '#2c8a4b';
+      g += '<path d="M' + x + ' ' + y + 'l-' + (l * .4) + ' -' + (l * .8) + 'M' + x + ' ' + y + 'l' + (l * .4) + ' -' + (l * .8) + 'M' + x + ' ' + y + 'l-' + (l * .5) + ' ' + (l * .7) + 'M' + x + ' ' + y + 'l' + (l * .5) + ' ' + (l * .7) + '" stroke="' + c + '" stroke-width="2.4" stroke-linecap="round"/>';
+    }
+    var balls = '';
+    for (k = 0; k < 12; k++) {
+      var bx = 50 + k * 100, by = 10 + Math.sin(bx / 60) * 4, c2 = COLS[k % COLS.length];
+      balls += '<circle cx="' + bx + '" cy="' + (by + 9) + '" r="7" fill="' + c2[0] + '"/><circle cx="' + (bx - 2.5) + '" cy="' + (by + 6.5) + '" r="2" fill="#fff" opacity=".55"/>';
+    }
+    var d = document.createElement('div'); d.className = 'xm-foot'; d.setAttribute('aria-hidden', 'true');
+    d.innerHTML = '<svg viewBox="0 0 1200 28" preserveAspectRatio="none">' + g + '</svg><svg class="b" viewBox="0 0 1200 28" preserveAspectRatio="none">' + balls + '</svg>';
+    f.insertBefore(d, f.firstChild);
+    var gifts = document.createElement('div'); gifts.className = 'xm-gifts'; gifts.setAttribute('aria-hidden', 'true');
+    gifts.innerHTML = '<svg viewBox="0 0 150 80" aria-hidden="true">'
+      + '<rect x="8" y="30" width="46" height="46" rx="3" fill="#D62839"/><rect x="27" y="30" width="8" height="46" fill="#E3A92B"/><rect x="8" y="48" width="46" height="8" fill="#E3A92B"/><path d="M31 30C22 18 12 22 18 28ZM31 30C40 18 50 22 44 28Z" fill="#E3A92B"/>'
+      + '<rect x="58" y="44" width="36" height="32" rx="3" fill="#2a6fd6"/><rect x="72" y="44" width="7" height="32" fill="#F6F1E7"/><path d="M75.5 44C68 34 60 38 65 42ZM75.5 44C83 34 91 38 86 42Z" fill="#F6F1E7"/>'
+      + '<rect x="98" y="22" width="44" height="54" rx="3" fill="#2BB673"/><rect x="116" y="22" width="8" height="54" fill="#D62839"/><rect x="98" y="44" width="44" height="7" fill="#D62839"/><path d="M120 22C111 10 101 14 107 20ZM120 22C129 10 139 14 133 20Z" fill="#D62839"/>'
+      + '</svg>';
+    f.appendChild(gifts);
+  }
+
+  /* ---------- Chispitas doradas siguiendo el ratón (solo ordenador) ---------- */
+  function chispas(){
+    if (!matchMedia('(pointer: fine)').matches) return;
+    var last = 0;
+    addEventListener('mousemove', function(e){
+      var t = performance.now(); if (t - last < 60) return; last = t;
+      var s = document.createElement('span'); s.className = 'xm-spark'; s.setAttribute('aria-hidden', 'true');
+      s.style.left = (e.clientX + (Math.random() * 14 - 7)) + 'px'; s.style.top = (e.clientY + (Math.random() * 14 - 7)) + 'px';
+      s.innerHTML = '<svg viewBox="0 0 20 20"><path d="M10 0L12 8L20 10L12 12L10 20L8 12L0 10L8 8Z" fill="#F2B33D"/></svg>';
+      document.body.appendChild(s); setTimeout(function(){ s.remove(); }, 900);
+    }, { passive: true });
   }
 
   /* ---------- Botón para activar / desactivar animaciones ---------- */
