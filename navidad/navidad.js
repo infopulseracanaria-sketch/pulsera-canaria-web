@@ -71,7 +71,11 @@
     }
     var go = function(){ requestAnimationFrame(place); };
     addEventListener('resize', go);
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(function(){ go(); setTimeout(go, 300); setTimeout(go, 1200); });
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(function(){
+      go(); setTimeout(go, 300);
+      // se enseña cuando ya está colocado en su sitio (después de que las letras se ajusten)
+      setTimeout(function(){ place(); requestAnimationFrame(function(){ hat.classList.add('ok'); }); }, 1100);
+    });
   }
 
   /* ---------- Guirnalda de luces bajo la cabecera ---------- */
