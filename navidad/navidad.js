@@ -66,11 +66,17 @@
     hat.innerHTML = '<img src="' + BASE + 'gorro.png" alt="" width="563" height="577">';
     h.style.position = 'relative'; h.appendChild(hat);
     function place(){
+      // se coloca sobre la P real: medidas sin contar la animación de las letras
+      var P = l1.querySelector('span[style*="--i:0"]') || l1;
       var fs = parseFloat(getComputedStyle(l1).fontSize) || 100;
-      var hr = h.getBoundingClientRect(), lr = l1.getBoundingClientRect(), pw = fs * .8;
-      hat.style.width = pw + 'px';
-      hat.style.left = Math.max(lr.left - hr.left - fs * .14, 4 - hr.left) + 'px';
-      hat.style.top = (lr.top - hr.top - pw * .4) + 'px';
+      var hr = h.getBoundingClientRect(), lr = l1.getBoundingClientRect();
+      var pLeft = lr.left - hr.left + (P === l1 ? 0 : P.offsetLeft) + fs * .04;   // borde izquierdo de la P
+      var pTop = lr.top - hr.top + (P === l1 ? 0 : P.offsetTop) + fs * .05;       // parte de arriba de la P
+      var pW = fs * .58;                                                          // ancho de la P
+      var w = pW * 1.2 / .78, hh = w * 577 / 563;                                 // el ala blanca ocupa el 78% del gorro
+      hat.style.width = w + 'px';
+      hat.style.left = Math.max(pLeft - pW * .1 - w * .007, 4 - hr.left) + 'px';
+      hat.style.top = (pTop + fs * .1 - hh * .55) + 'px';
     }
     var go = function(){ requestAnimationFrame(place); };
     addEventListener('resize', go);

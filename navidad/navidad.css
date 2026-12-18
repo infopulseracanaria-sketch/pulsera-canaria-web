@@ -24,10 +24,10 @@
 @keyframes xmTw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
 
 /* ---------- Gorro sobre la P ---------- */
-.xm-hat{position:absolute;z-index:4;pointer-events:none;opacity:0;visibility:hidden;width:0;transform-origin:70% 100%;filter:drop-shadow(0 6px 10px #0008)}
+.xm-hat{position:absolute;z-index:4;pointer-events:none;opacity:0;visibility:hidden;width:0;transform-origin:40% 60%;filter:drop-shadow(0 6px 10px #0008)}
 .xm-hat.ok{visibility:visible;animation:xmHat .6s ease forwards}
 .xm-hat img{width:100%;height:auto;display:block}
-@keyframes xmHat{from{opacity:0;transform:translateY(-30px) rotate(-26deg)}to{opacity:1;transform:rotate(-10deg)}}
+@keyframes xmHat{from{opacity:0;transform:translateY(-30px) rotate(-26deg)}to{opacity:1;transform:rotate(-6deg)}}
 
 /* ---------- Guirnalda de luces bajo la cabecera ---------- */
 .xm-on header{position:sticky}
@@ -79,7 +79,7 @@
 /* ---------- Movimiento reducido o animaciones desactivadas ---------- */
 /* Sin animaciones: lo decide navidad.js (reducir movimiento del dispositivo o botón del menú) */
 .xm-still .xm-tw,.xm-still .xm-garland .glow,.xm-still .xm-garland .lit,.xm-still .xm-sprig .orn{animation:none!important}
-.xm-still .xm-hat.ok{animation:none;opacity:1;transform:rotate(-10deg)}
+.xm-still .xm-hat.ok{animation:none;opacity:1;transform:rotate(-6deg)}
 
 /* Si alguien con "reducir movimiento" activa las animaciones desde el menú,
    esto vuelve a encenderlas por encima de la regla general de la web */
