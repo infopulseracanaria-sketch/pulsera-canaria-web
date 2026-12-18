@@ -11,6 +11,7 @@
 .xm-on #inicio{position:relative;padding-top:64px}
 .xm-on #inicio>.w{z-index:1}
 .xm-bg{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.xm-bg video::-webkit-media-controls,.xm-bg video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
 .xm-bg video,.xm-bg img.xm-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 40%;opacity:.9}
 .xm-bg::after{content:"";position:absolute;inset:0;background:
   linear-gradient(90deg,#0E1A33e0 0%,#0E1A33a6 40%,#0E1A3333 75%,#0E1A3310 100%),

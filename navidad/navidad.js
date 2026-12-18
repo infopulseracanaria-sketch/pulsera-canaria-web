@@ -44,7 +44,10 @@
       v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('autoplay', '');
       v.preload = 'auto'; v.poster = BASE + 'reyes.jpg'; v.src = BASE + 'reyes.mp4';
       bg.appendChild(v);
-      var p = v.play && v.play(); if (p && p.catch) p.catch(function(){});
+      // si el móvil no deja reproducir solo (p. ej. iPhone en bajo consumo), se pone la imagen fija sin botón de play
+      var fallback = function(){ if (!v.parentNode) return; var im = document.createElement('img'); im.className = 'xm-poster'; im.alt = ''; im.src = BASE + 'reyes.jpg'; v.replaceWith(im); };
+      var p = v.play && v.play(); if (p && p.catch) p.catch(fallback);
+      setTimeout(function(){ if (v.parentNode && v.paused && v.currentTime === 0) fallback(); }, 3500);
       document.addEventListener('visibilitychange', function(){ if (document.hidden) v.pause(); else { var r = v.play(); if (r && r.catch) r.catch(function(){}); } });
     } else {
       var im = document.createElement('img'); im.className = 'xm-poster'; im.alt = ''; im.src = BASE + 'reyes.jpg'; bg.appendChild(im);
